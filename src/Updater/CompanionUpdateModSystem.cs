@@ -38,7 +38,7 @@ public abstract class CompanionUpdateModSystem : ModSystem
                 void Log(string message) => api.Logger.Warning("[VSCN] {0}", message);
                 try
                 {
-                    using var client = new GitHubReleaseClient(TimeSpan.FromSeconds(config.HttpTimeoutSeconds));
+                    using var client = new GitHubReleaseClient(TimeSpan.FromSeconds(config.HttpTimeoutSeconds), config, warn: Log);
                     var release = await client.GetLatestReleaseAsync(target, token);
                     var status = await UpdatePackageAsync(client, release, config, roots, loadedSource, loadedVersion, Log, token);
                     if (status is not null)

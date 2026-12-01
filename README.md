@@ -24,7 +24,7 @@
 
 缺失的模组安装到玩家的 `Mods`。已有模组在原目录下载安装，文件校验成功后清理同 ID 的旧包，再提示重启游戏。旧的解包目录会移入模组搜索目录旁的 `VscnModBackups`，保留玩家放入的额外文件。只有旧版纯内容汉化包的玩家，首次需要安装一次新版汉化包或新版更新器。
 
-自动更新开关、通知和旧包清理选项可在 `ModConfig/vscnlangpackupdater.json` 中调整。详见[更新器说明](src/Updater/README.md)。
+默认通过九个 GitHub 加速地址依次尝试更新，最后回退到 GitHub 直连。可在 `ModConfig/vscnlangpackupdater.json` 的 `githubUrlTemplates` 中调整顺序。完整配置见[更新器说明](src/Updater/README.md)。
 
 ## 参与贡献
 

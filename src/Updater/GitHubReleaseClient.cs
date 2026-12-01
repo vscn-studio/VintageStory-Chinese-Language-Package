@@ -1,4 +1,5 @@
 using System.Net;
+using System.Security.Cryptography;
 using System.Text.Json;
 
 namespace VscnLanguagePackUpdater;
@@ -10,10 +11,14 @@ internal sealed class GitHubReleaseClient : IDisposable
     private const int MaxRedirects = 5;
     private readonly HttpClient httpClient;
     private readonly TimeSpan timeout;
+    private readonly UpdaterConfig config;
+    private readonly Action<string>? warn;
 
-    public GitHubReleaseClient(TimeSpan timeout, HttpMessageHandler? handler = null)
+    public GitHubReleaseClient(TimeSpan timeout, UpdaterConfig config, HttpMessageHandler? handler = null, Action<string>? warn = null)
     {
         this.timeout = timeout;
+        this.config = config;
+        this.warn = warn;
         httpClient = new HttpClient(handler ?? new SocketsHttpHandler
         {
             ConnectCallback = UpdateConnection.ConnectAsync,
@@ -23,49 +28,100 @@ internal sealed class GitHubReleaseClient : IDisposable
         httpClient.DefaultRequestHeaders.UserAgent.ParseAdd(UpdaterConstants.UserAgent);
     }
 
-    public async Task<GitHubRelease> GetLatestReleaseAsync(ManagedMod target, CancellationToken cancellationToken)
+    public Task<GitHubRelease> GetLatestReleaseAsync(ManagedMod target, CancellationToken token)
+    {
+        var urls = config.CreateGithubUrls(UpdaterConstants.LatestReleaseApi, UpdaterConstants.LatestReleasePage)
+            .Append(UpdaterConstants.StudioLatestRelease);
+        return TryChannelsAsync(urls, url => ReadReleaseAsync(url, target, token), token);
+    }
+
+    private Task<GitHubRelease> ReadReleaseAsync(Uri url, ManagedMod target, CancellationToken token)
     {
         var operation = $"查询 {target.Id} 版本";
-        using var buffer = new MemoryStream();
-        try
+        return ReadResponseAsync(url, operation, async (response, finalUrl) =>
         {
-            await CopyResponseAsync(UpdaterConstants.LatestReleaseApi, buffer, MaxMetadataBytes, operation, cancellationToken);
-        }
-        catch (HttpRequestException ex) when (ex.StatusCode is HttpStatusCode.Forbidden or HttpStatusCode.TooManyRequests)
-        {
-            // GitHub's latest page redirects to the published tag even when the anonymous API quota is exhausted.
-            var page = UpdaterConstants.LatestReleasePage;
-            using var response = await SendAsync(page, operation, cancellationToken);
-            if ((int)response.StatusCode is >= 300 and < 400 && response.Headers.Location is { } location)
-                return GitHubRelease.FromTagPage(new Uri(page, location), target);
-            response.EnsureSuccessStatusCode();
-            throw new InvalidDataException("GitHub 最新发布页未返回版本标签。");
-        }
-
-        buffer.Position = 0;
-        using var json = JsonDocument.Parse(buffer);
-        return GitHubRelease.FromApi(json.RootElement, target);
+            using var buffer = new MemoryStream();
+            await CopyResponseAsync(response, finalUrl, buffer, MaxMetadataBytes, operation, token);
+            buffer.Position = 0;
+            using var json = JsonDocument.Parse(buffer);
+            var release = GitHubRelease.FromApi(json.RootElement, target);
+            return UpdaterConstants.IsProxy(url) ? release with { Sha256 = null } : release;
+        }, token, next => GitHubRelease.TryFromTagPage(next, target));
     }
 
-    public async Task DownloadPackageAsync(GitHubRelease release, string path, CancellationToken cancellationToken)
+    public async Task<Uri> DownloadPackageAsync(GitHubRelease release, string path, CancellationToken token)
     {
-        await using (var destination = new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+        var urls = config.CreateGithubUrls(release.DownloadUri).ToArray();
+        if (release.Sha256 is null && urls.Any(UpdaterConstants.IsProxy))
         {
-            await CopyResponseAsync(release.DownloadUri, destination, MaxDownloadBytes,
-                $"下载 {release.Mod.Id} {release.Version}", cancellationToken);
-            destination.Flush(flushToDisk: true);
+            // Both ZIPs contain executable code. Authenticate mirror bytes independently of the mirror that announced them.
+            foreach (var publisher in new[] { UpdaterConstants.StudioLatestRelease, UpdaterConstants.LatestReleaseApi })
+            {
+                try
+                {
+                    var verified = await ReadReleaseAsync(publisher, release.Mod, token);
+                    if (verified.DownloadUri != release.DownloadUri || verified.Sha256 is null) continue;
+                    release = verified;
+                    break;
+                }
+                catch (Exception ex) when (!token.IsCancellationRequested && IsChannelFailure(ex))
+                {
+                    warn?.Invoke($"无法从 {publisher.Host} 获取附件摘要：{ex.Message}");
+                }
+            }
+            if (release.Sha256 is null) urls = [release.DownloadUri];
         }
 
-        PackageInstaller.ValidatePackageZip(path, release.Mod, release.Version);
+        var operation = $"下载 {release.Mod.Id} {release.Version}";
+        return await TryChannelsAsync(urls, url => ReadResponseAsync(url, operation, async (response, finalUrl) =>
+        {
+            var destination = new FileStream(path, FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None);
+            try
+            {
+                await using (destination)
+                {
+                    await CopyResponseAsync(response, finalUrl, destination, MaxDownloadBytes, operation, token);
+                    destination.Flush(flushToDisk: true);
+                    if (release.Sha256 is not null)
+                    {
+                        destination.Position = 0;
+                        var hash = Convert.ToHexString(await SHA256.HashDataAsync(destination, token));
+                        if (!hash.Equals(release.Sha256, StringComparison.OrdinalIgnoreCase))
+                            throw new InvalidDataException("下载文件 SHA-256 校验失败。");
+                    }
+                }
+                PackageInstaller.ValidatePackageZip(path, release.Mod, release.Version);
+                return url;
+            }
+            catch
+            {
+                File.Delete(path);
+                throw;
+            }
+        }, token), token);
     }
+
+    private async Task<T> TryChannelsAsync<T>(IEnumerable<Uri> urls, Func<Uri, Task<T>> attempt, CancellationToken token)
+    {
+        Exception? lastFailure = null;
+        foreach (var url in urls)
+        {
+            token.ThrowIfCancellationRequested();
+            try { return await attempt(url); }
+            catch (Exception ex) when (!token.IsCancellationRequested && IsChannelFailure(ex))
+            {
+                warn?.Invoke($"更新通道 {url.Host} 失败：{ex.Message}");
+                lastFailure = ex;
+            }
+        }
+        throw lastFailure ?? new InvalidDataException("没有可用的 GitHub 更新通道。");
+    }
+
+    private static bool IsChannelFailure(Exception ex) => ex is HttpRequestException or TimeoutException or IOException
+        or InvalidDataException or JsonException or InvalidOperationException or KeyNotFoundException;
 
     private async Task<HttpResponseMessage> SendAsync(Uri url, string operation, CancellationToken token)
     {
-        if (url.Scheme != Uri.UriSchemeHttps || !url.IsDefaultPort || url.UserInfo.Length != 0 ||
-            url.IdnHost is not ("api.github.com" or "github.com" or "release-assets.githubusercontent.com"
-                or "objects.githubusercontent.com" or "github-releases.githubusercontent.com"))
-            throw new InvalidOperationException($"更新地址不受信任：{url.Authority}");
-
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(token);
         deadline.CancelAfter(timeout);
         try
@@ -78,28 +134,27 @@ internal sealed class GitHubReleaseClient : IDisposable
         }
     }
 
-    private async Task<HttpResponseMessage> GetAsync(Uri url, string operation, CancellationToken token)
+    private async Task<T> ReadResponseAsync<T>(Uri url, string operation, Func<HttpResponseMessage, Uri, Task<T>> read,
+        CancellationToken token, Func<Uri, T?>? fromRedirect = null) where T : class
     {
+        var allowProxies = UpdaterConstants.IsProxy(url);
         for (var redirects = 0; ; redirects++)
         {
-            var response = await SendAsync(url, operation, token);
-            if (response.IsSuccessStatusCode) return response;
-            using (response)
-            {
-                if ((int)response.StatusCode is < 300 or >= 400) response.EnsureSuccessStatusCode();
-                if (redirects >= MaxRedirects || response.Headers.Location is null)
-                {
-                    throw new HttpRequestException("更新地址重定向次数过多或缺少目标地址。");
-                }
-                url = new Uri(url, response.Headers.Location);
-            }
+            if (!UpdaterConstants.IsTrustedUri(url, allowProxies))
+                throw new InvalidOperationException($"更新地址不受信任：{url.Authority}");
+            if (redirects > 0 && fromRedirect?.Invoke(url) is { } result) return result;
+            using var response = await SendAsync(url, operation, token);
+            if (response.IsSuccessStatusCode) return await read(response, url);
+            if ((int)response.StatusCode is < 300 or >= 400) response.EnsureSuccessStatusCode();
+            if (redirects >= MaxRedirects || response.Headers.Location is null)
+                throw new HttpRequestException("更新地址重定向次数过多或缺少目标地址。");
+            url = new Uri(url, response.Headers.Location);
         }
     }
 
-    private async Task CopyResponseAsync(Uri url, Stream destination, long limit, string operation, CancellationToken token)
+    private async Task CopyResponseAsync(HttpResponseMessage response, Uri url, Stream destination, long limit,
+        string operation, CancellationToken token)
     {
-        using var response = await GetAsync(url, operation, token);
-        var host = (response.RequestMessage?.RequestUri ?? url).Authority;
         if (response.Content.Headers.ContentLength > limit) throw new InvalidDataException("下载响应超过允许的大小限制。");
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(token);
         deadline.CancelAfter(timeout);
@@ -120,7 +175,7 @@ internal sealed class GitHubReleaseClient : IDisposable
         }
         catch (OperationCanceledException ex) when (deadline.IsCancellationRequested && !token.IsCancellationRequested)
         {
-            throw new TimeoutException($"{operation}超时（{host}，已收到 {total} 字节，连续 {timeout.TotalSeconds:g} 秒未收到数据）。", ex);
+            throw new TimeoutException($"{operation}超时（{url.Authority}，已收到 {total} 字节，连续 {timeout.TotalSeconds:g} 秒未收到数据）。", ex);
         }
     }
 

@@ -7,6 +7,8 @@ namespace Updater.Tests;
 
 public sealed class GitHubNetworkTests
 {
+    private static readonly UpdaterConfig Direct = new() { GithubUrlTemplates = ["{url}"] };
+
     [Theory]
     [InlineData(true)]
     [InlineData(false)]
@@ -34,9 +36,9 @@ public sealed class GitHubNetworkTests
     [Fact]
     public async Task HeaderTimeoutReportsTheOperationAndTheRedirectHost()
     {
-        using var client = new GitHubReleaseClient(TimeSpan.FromMilliseconds(150), new Handler(async (uri, token) =>
+        using var client = new GitHubReleaseClient(TimeSpan.FromMilliseconds(150), Direct, new Handler(async (uri, token) =>
         {
-            if (uri.Host == "api.github.com")
+            if (uri.AbsolutePath != "/metadata")
                 return new HttpResponseMessage(HttpStatusCode.Redirect)
                     { Headers = { Location = new Uri("https://github.com/metadata") } };
             await Task.Delay(Timeout.Infinite, token);
@@ -54,7 +56,7 @@ public sealed class GitHubNetworkTests
         Assert.True(PackageVersion.TryParse("26.11.12", out var version));
         var release = new GitHubRelease(ManagedMod.LanguagePack, version,
             new Uri("https://release-assets.githubusercontent.com/storage.zip"));
-        using var client = new GitHubReleaseClient(TimeSpan.FromMilliseconds(150),
+        using var client = new GitHubReleaseClient(TimeSpan.FromMilliseconds(150), Direct,
             new Handler((_, _) => ResponseWithStream(new PacedStream([1, 2], 1, Timeout.InfiniteTimeSpan))));
         var path = Path.Combine(Path.GetTempPath(), $"vscn-{Guid.NewGuid():N}.download");
         try
@@ -75,7 +77,7 @@ public sealed class GitHubNetworkTests
             {"tag_name":"v26.11.12","assets":[{"name":"vscnlangpack-26.11.12.zip",
             "browser_download_url":"https://github.com/vscn-studio/VintageStory-Chinese-Language-Package/releases/download/v26.11.12/vscnlangpack-26.11.12.zip"}]}
             """);
-        using var client = new GitHubReleaseClient(TimeSpan.FromMilliseconds(500),
+        using var client = new GitHubReleaseClient(TimeSpan.FromMilliseconds(500), Direct,
             new Handler((_, _) => ResponseWithStream(new PacedStream(metadata, 16, TimeSpan.FromMilliseconds(100)))));
         var release = await client.GetLatestReleaseAsync(ManagedMod.LanguagePack, default);
         Assert.Equal("26.11.12", release.Version.ToString());
@@ -86,7 +88,7 @@ public sealed class GitHubNetworkTests
     {
         using var stopping = new CancellationTokenSource();
         var started = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        using var client = new GitHubReleaseClient(TimeSpan.FromSeconds(10), new Handler(async (_, token) =>
+        using var client = new GitHubReleaseClient(TimeSpan.FromSeconds(10), Direct, new Handler(async (_, token) =>
         {
             started.SetResult();
             await Task.Delay(Timeout.Infinite, token);
