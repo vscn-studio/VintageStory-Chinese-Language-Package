@@ -93,7 +93,7 @@ public static class PackageHistory
             rows.Add($"| {status} | {Escape(name)} | {Escape(oldEntry?.Version ?? "—")} | {Escape(newEntry?.Version ?? "—")} | {Escape(credits)} |");
         }
         var builder = new StringBuilder();
-        builder.AppendLine("# VSCN Vintage Story 汉化包");
+        builder.AppendLine($"# {PackerConfig.DefaultPackageName}");
         builder.AppendLine();
         builder.AppendLine($"语言包版本：{Escape(current.PackageVersion)}");
         builder.AppendLine($"发布类型：{Escape(releaseKind)}");

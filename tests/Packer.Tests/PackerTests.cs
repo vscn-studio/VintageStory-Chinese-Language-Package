@@ -57,6 +57,7 @@ public sealed class PackerTests
         Assert.Equal("code", root.GetProperty("type").GetString());
         Assert.Equal("client", root.GetProperty("side").GetString());
         Assert.Equal("vscnlangpack", root.GetProperty("modid").GetString());
+        Assert.Equal("中文社区汉化包", root.GetProperty("name").GetString());
         Assert.True(root.GetProperty("requiredOnClient").GetBoolean());
         Assert.False(root.GetProperty("requiredOnServer").GetBoolean());
         Assert.False(root.TryGetProperty("dependencies", out _));
@@ -605,7 +606,7 @@ public sealed class PackerTests
 
         Assert.Equal(0, exitCode);
         Assert.Equal(string.Empty, stderr.ToString());
-        Assert.Contains("# VSCN Vintage Story 汉化包", stdout.ToString(), StringComparison.Ordinal);
+        Assert.Contains("# 中文社区汉化包", stdout.ToString(), StringComparison.Ordinal);
         Assert.Contains("语言包版本：0.0.1", stdout.ToString(), StringComparison.Ordinal);
         Assert.Contains("发布类型：release", stdout.ToString(), StringComparison.Ordinal);
         Assert.Contains("| 变更 | 模组 ID / 游戏本体 | 原目标版本 | 新目标版本 | 汉化作者 |", stdout.ToString(), StringComparison.Ordinal);
@@ -638,7 +639,7 @@ public sealed class PackerTests
 
         Assert.Equal(0, exitCode);
         Assert.Equal(string.Empty, stderr.ToString());
-        Assert.Contains("# VSCN Vintage Story 汉化包", stdout.ToString(), StringComparison.Ordinal);
+        Assert.Contains("# 中文社区汉化包", stdout.ToString(), StringComparison.Ordinal);
         Assert.Contains("## 模组清单", stdout.ToString(), StringComparison.Ordinal);
         Assert.Contains("betterloot", stdout.ToString(), StringComparison.Ordinal);
     }

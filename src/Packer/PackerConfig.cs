@@ -4,10 +4,11 @@ namespace Packer;
 
 public sealed class PackerConfig
 {
-    private const string DefaultFileNameTemplate = "中文社区汉化包-{version}.zip";
+    internal const string DefaultPackageName = "中文社区汉化包";
+    private const string DefaultFileNameTemplate = DefaultPackageName + "-{version}.zip";
 
     [JsonPropertyName("packageName")]
-    public string PackageName { get; set; } = "VSCN Vintage Story 汉化包";
+    public string PackageName { get; set; } = DefaultPackageName;
 
     [JsonPropertyName("packageVersion")]
     public string PackageVersion { get; set; } = "0.0.0";
@@ -50,7 +51,7 @@ public sealed class PackerConfig
 
     public void ApplyDefaults()
     {
-        PackageName = NormalizeOrDefault(PackageName, "VSCN Vintage Story 汉化包");
+        PackageName = NormalizeOrDefault(PackageName, DefaultPackageName);
         PackageVersion = NormalizeOrDefault(PackageVersion, "0.0.0");
         Description = NormalizeOrDefault(Description, "聚合简体中文语言包，覆盖 Vintage Story 游戏本体和已安装的受支持模组。");
         Authors = NormalizeList(Authors, "VSCN-Studio");

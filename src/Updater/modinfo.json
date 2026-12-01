@@ -1,8 +1,8 @@
 {
   "type": "code",
   "modid": "vscnlangpackupdater",
-  "name": "VSCN 汉化包自动更新器",
-  "description": "从 Vintage Story 官方模组库检查并下载最新版 VSCN 汉化包，支持自定义下载 CDN。",
+  "name": "中文社区汉化包更新器",
+  "description": "从 GitHub Releases 检查并下载最新版中文社区汉化包。",
   "authors": [
     "VSCN-Studio"
   ],

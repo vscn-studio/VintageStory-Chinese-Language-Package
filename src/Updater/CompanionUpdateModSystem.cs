@@ -32,13 +32,13 @@ public abstract class CompanionUpdateModSystem : ModSystem
             var roots = api.ModLoader.Mods.Select(mod => Path.GetDirectoryName(mod.SourcePath))
                 .OfType<string>().Append(GamePaths.BinariesMods).Append(GamePaths.DataPathMods).Distinct(InstalledPackage.Paths).ToArray();
             var loadedSource = loaded?.SourcePath;
-            PackageVersion.TryParse(loaded?.Info.Version, out var loadedVersion);
+            PackageVersion.TryParse(loaded?.Info?.Version, out var loadedVersion);
             _ = Task.Run(async () =>
             {
                 void Log(string message) => api.Logger.Warning("[VSCN] {0}", message);
                 try
                 {
-                    using var client = new ModDbReleaseClient(TimeSpan.FromSeconds(config.HttpTimeoutSeconds));
+                    using var client = new GitHubReleaseClient(TimeSpan.FromSeconds(config.HttpTimeoutSeconds));
                     var release = await client.GetLatestReleaseAsync(target, token);
                     var status = await UpdatePackageAsync(client, release, config, roots, loadedSource, loadedVersion, Log, token);
                     if (status is not null)
@@ -67,7 +67,7 @@ public abstract class CompanionUpdateModSystem : ModSystem
         }, config.CheckDelayMilliseconds, permittedWhilePaused: true);
     }
 
-    internal static async Task<string?> UpdatePackageAsync(ModDbReleaseClient client, ModDbRelease release, UpdaterConfig config,
+    internal static async Task<string?> UpdatePackageAsync(GitHubReleaseClient client, GitHubRelease release, UpdaterConfig config,
         IEnumerable<string> searchPaths, string? loadedPath, PackageVersion? loadedVersion, Action<string> warn, CancellationToken token)
     {
         var target = release.Mod;
@@ -101,7 +101,7 @@ public abstract class CompanionUpdateModSystem : ModSystem
         var temporary = destination + "." + Guid.NewGuid().ToString("N") + ".download";
         try
         {
-            await client.DownloadPackageAsync(release, config.GetDownloadCdnOrigin(), temporary, warn, token);
+            await client.DownloadPackageAsync(release, temporary, token);
             token.ThrowIfCancellationRequested();
             PackageInstaller.Install(temporary, destination, target, release.Version);
         }

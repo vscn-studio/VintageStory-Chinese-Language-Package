@@ -5,7 +5,7 @@ using Xunit;
 
 namespace Updater.Tests;
 
-public sealed class ModDbNetworkTests
+public sealed class GitHubNetworkTests
 {
     [Theory]
     [InlineData(true)]
@@ -17,7 +17,7 @@ public sealed class ModDbNetworkTests
         using var connected = new MemoryStream();
         using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(5));
         bool stalledAttemptCancelled = false;
-        var stream = await ModDbConnection.ConnectFirstAsync([first, second], 443, Connect, deadline.Token);
+        var stream = await UpdateConnection.ConnectFirstAsync([first, second], 443, Connect, deadline.Token);
         Assert.Same(connected, stream);
         Assert.True(stream.CanRead);
         Assert.True(stalledAttemptCancelled);
@@ -34,17 +34,17 @@ public sealed class ModDbNetworkTests
     [Fact]
     public async Task HeaderTimeoutReportsTheOperationAndTheRedirectHost()
     {
-        using var client = new ModDbReleaseClient(TimeSpan.FromMilliseconds(150), new Handler(async (uri, token) =>
+        using var client = new GitHubReleaseClient(TimeSpan.FromMilliseconds(150), new Handler(async (uri, token) =>
         {
-            if (uri.Host == UpdaterConstants.ModDbHost)
+            if (uri.Host == "api.github.com")
                 return new HttpResponseMessage(HttpStatusCode.Redirect)
-                    { Headers = { Location = new Uri("https://moddbcdn.vintagestory.at/metadata") } };
+                    { Headers = { Location = new Uri("https://github.com/metadata") } };
             await Task.Delay(Timeout.Infinite, token);
             throw new InvalidOperationException("Expected request deadline");
         }));
         var error = await Assert.ThrowsAsync<TimeoutException>(() => client.GetLatestReleaseAsync(ManagedMod.LanguagePack, default));
         Assert.Contains("查询 vscnlangpack 版本", error.Message);
-        Assert.Contains("moddbcdn.vintagestory.at", error.Message);
+        Assert.Contains("github.com", error.Message);
         Assert.Contains("响应头", error.Message);
     }
 
@@ -52,17 +52,17 @@ public sealed class ModDbNetworkTests
     public async Task StalledDownloadReportsTheTransferAndProgress()
     {
         Assert.True(PackageVersion.TryParse("26.11.12", out var version));
-        var release = new ModDbRelease(ManagedMod.LanguagePack, version,
-            new Uri("https://moddbcdn.vintagestory.at/storage.zip"), 100, "pack.zip");
-        using var client = new ModDbReleaseClient(TimeSpan.FromMilliseconds(150),
+        var release = new GitHubRelease(ManagedMod.LanguagePack, version,
+            new Uri("https://release-assets.githubusercontent.com/storage.zip"));
+        using var client = new GitHubReleaseClient(TimeSpan.FromMilliseconds(150),
             new Handler((_, _) => ResponseWithStream(new PacedStream([1, 2], 1, Timeout.InfiniteTimeSpan))));
         var path = Path.Combine(Path.GetTempPath(), $"vscn-{Guid.NewGuid():N}.download");
         try
         {
             var error = await Assert.ThrowsAsync<TimeoutException>(() =>
-                client.DownloadPackageAsync(release, null, path, Assert.Fail, default));
+                client.DownloadPackageAsync(release, path, default));
             Assert.Contains("下载 vscnlangpack 26.11.12", error.Message);
-            Assert.Contains("moddbcdn.vintagestory.at", error.Message);
+            Assert.Contains("release-assets.githubusercontent.com", error.Message);
             Assert.Contains("已收到 1 字节", error.Message);
         }
         finally { File.Delete(path); }
@@ -72,10 +72,10 @@ public sealed class ModDbNetworkTests
     public async Task ProgressKeepsTransferAliveBeyondTheTimeout()
     {
         var metadata = Encoding.UTF8.GetBytes("""
-            {"statuscode":200,"mod":{"releases":[{"modidstr":"vscnlangpack","modversion":"26.11.12",
-            "mainfile":"https://moddbcdn.vintagestory.at/storage.zip"}]}}
+            {"tag_name":"v26.11.12","assets":[{"name":"vscnlangpack-26.11.12.zip",
+            "browser_download_url":"https://github.com/vscn-studio/VintageStory-Chinese-Language-Package/releases/download/v26.11.12/vscnlangpack-26.11.12.zip"}]}
             """);
-        using var client = new ModDbReleaseClient(TimeSpan.FromMilliseconds(500),
+        using var client = new GitHubReleaseClient(TimeSpan.FromMilliseconds(500),
             new Handler((_, _) => ResponseWithStream(new PacedStream(metadata, 16, TimeSpan.FromMilliseconds(100)))));
         var release = await client.GetLatestReleaseAsync(ManagedMod.LanguagePack, default);
         Assert.Equal("26.11.12", release.Version.ToString());
@@ -86,7 +86,7 @@ public sealed class ModDbNetworkTests
     {
         using var stopping = new CancellationTokenSource();
         var started = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        using var client = new ModDbReleaseClient(TimeSpan.FromSeconds(10), new Handler(async (_, token) =>
+        using var client = new GitHubReleaseClient(TimeSpan.FromSeconds(10), new Handler(async (_, token) =>
         {
             started.SetResult();
             await Task.Delay(Timeout.Infinite, token);

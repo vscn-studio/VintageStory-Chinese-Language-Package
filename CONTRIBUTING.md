@@ -30,7 +30,7 @@ tests/Packer.Tests
 - `projects/game` 存放游戏本体翻译；它与模组翻译分开管理，不参与模组数量统计。
 - `projects/translation-terminology/<language>/*.json` 是按主题拆分的译名标准化术语表，用于 Weblate 术语协作。
 - `projects/dictionaries/vs-wiki/zh-cn.dictionary.json` 是从 Vintage Story Wiki 抽取的来源字典，供生成或校对术语表时参考。
-- `src/Updater` 是独立的客户端代码模组 `vscnlangpackupdater`，游戏内名称为“VSCN 汉化包自动更新器”，用于从 Vintage Story 官方模组库检查并下载最新版汉化包。
+- `src/Updater` 是独立的客户端代码模组 `vscnlangpackupdater`，游戏内名称为“中文社区汉化包更新器”，用于从 GitHub Releases 检查并下载最新版中文社区汉化包。
 
 可选地，你也可以在同目录保留源语言文件，例如：
 
@@ -250,7 +250,7 @@ python -m unittest discover -s tests/ReleaseWorkflow
 
 测试会覆盖路径扫描、版本选择、冲突处理、JSON 校验、zip 输出结构以及 CLI 参数契约。
 
-设置 `VINTAGE_STORY` 后，可用 `dotnet test tests/Updater.Tests/Updater.Tests.csproj` 验证官方发布解析、CDN 回退和旧汉化包升级。
+设置 `VINTAGE_STORY` 后，可用 `dotnet test tests/Updater.Tests/Updater.Tests.csproj` 验证 GitHub 发布附件选择、API 限流回退和旧汉化包升级。
 
 ## GitHub Actions
 
@@ -260,4 +260,4 @@ Release 通过 `.github/workflows/release.yml` 手动触发。`game_version` 默
 
 ZIP 内的 `README.md` 使用同一份变更说明。Release 不再生成全量模组清单，也不查询模组站最新版本。模组作者、中文名和主页不再需要手工维护。
 
-构建产物为 `中文社区汉化包-<version>.zip` 和 `中文社区汉化包自动更新器-<version>.zip`。GitHub 发布页用这两个中文名显示附件，下载链接分别使用 `vscnlangpack-<version>.zip` 和 `vscnlangpackupdater-<version>.zip`，避免 GitHub 规范化文件名后重名。
+构建产物为 `中文社区汉化包-<version>.zip` 和 `中文社区汉化包更新器-<version>.zip`。GitHub 发布页用这两个中文名显示附件，下载链接分别使用 `vscnlangpack-<version>.zip` 和 `vscnlangpackupdater-<version>.zip`，避免 GitHub 规范化文件名后重名。

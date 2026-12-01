@@ -26,7 +26,7 @@ class PreviousPackageTests(unittest.TestCase):
             release("v1", "2026-11-01", [old]),
             release("draft", "2026-11-14", [new], draft=True),
             release("v2", "2026-11-13", [new], prerelease=True),
-            release("updater-only", "2026-11-14", ["中文社区汉化包自动更新器-1.0.1.zip"]),
+            release("updater-only", "2026-11-14", ["中文社区汉化包更新器-1.0.1.zip"]),
         ]
         self.assertEqual(("v2", new), download.select_previous(releases))
 

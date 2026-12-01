@@ -1,4 +1,4 @@
-# VSCN Vintage Story 汉化包
+# 中文社区汉化包
 
 这是一个面向 Vintage Story 游戏本体与模组汉化的聚合语言包仓库。
 
@@ -16,15 +16,15 @@
 1. 从官方模组库或 GitHub Releases 下载汉化包 ZIP。
 2. 将下载的 ZIP 放入 Vintage Story 的 `Mods` 目录。
 3. 启动游戏后，语言包会以 `vscnlangpack` 这个模组 ID 被识别，并覆盖你已安装且受支持模组的对应简体中文语言文件。
-4. 客户端会从官方模组库补装缺少的配套模组，看到安装提示后重启游戏。
+4. 客户端会从 GitHub Releases 补装缺少的配套模组，看到安装提示后重启游戏。
 
 ## 自动更新模组
 
-客户端加载新版汉化包后会从官方模组库检查并补装或更新 `vscnlangpackupdater`。独立更新器同样会补装或更新 `vscnlangpack`。两者分别按模组 ID 和版本比较，已有安装按加载器提供的实际来源路径定位，并核对 ZIP 或解包目录中的 `modinfo.json`。
+中文社区汉化包（`vscnlangpack`）会从本仓库的 GitHub Releases 补装或更新中文社区汉化包更新器（`vscnlangpackupdater`）。更新器也会从同一发布页补装或更新汉化包。两者都会检查最新正式版，并根据模组 ID 和版本识别已有安装，支持改过文件名的 ZIP 和自定义模组目录。
 
 缺失的模组安装到玩家的 `Mods`。已有模组在原目录下载安装，文件校验成功后清理同 ID 的旧包，再提示重启游戏。旧的解包目录会移入模组搜索目录旁的 `VscnModBackups`，保留玩家放入的额外文件。只有旧版纯内容汉化包的玩家，首次需要安装一次新版汉化包或新版更新器。
 
-`ModConfig/vscnlangpackupdater.json` 的 `downloadCdnHost` 默认是空字符串，表示直连官方文件地址。需要加速时填写代理官方 `/download/` 路由的域名，例如 `cdn.example.com` 或 `https://cdn.example.com:8443`。CDN 下载或文件校验失败时会重试官方地址。完整配置见[更新器说明](src/Updater/README.md)。
+自动更新开关、通知和旧包清理选项可在 `ModConfig/vscnlangpackupdater.json` 中调整。详见[更新器说明](src/Updater/README.md)。
 
 ## 参与贡献
 

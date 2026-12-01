@@ -230,7 +230,7 @@ jobs:
       - name: Pack updater mod
         shell: bash
         run: |
-          updater_zip="${GITHUB_WORKSPACE}/build/中文社区汉化包自动更新器-${VERSION}.zip"
+          updater_zip="${GITHUB_WORKSPACE}/build/中文社区汉化包更新器-${VERSION}.zip"
           mkdir -p build
           (cd src/Updater/bin/Release/mod && zip -r "${updater_zip}" .)
 
@@ -242,7 +242,7 @@ jobs:
           RELEASE_KIND: ${{ inputs.release_kind }}
         run: |
           pack_name="中文社区汉化包-${VERSION}.zip"
-          updater_name="中文社区汉化包自动更新器-${VERSION}.zip"
+          updater_name="中文社区汉化包更新器-${VERSION}.zip"
           # GitHub normalizes uploaded filenames. Use distinct storage names and show the original Chinese labels.
           cp "build/${pack_name}" "${RUNNER_TEMP}/vscnlangpack-${VERSION}.zip"
           cp "build/${updater_name}" "${RUNNER_TEMP}/vscnlangpackupdater-${VERSION}.zip"
@@ -250,6 +250,6 @@ jobs:
             --target "${GITHUB_SHA}" \
             "${RUNNER_TEMP}/vscnlangpack-${VERSION}.zip#${pack_name}" \
             "${RUNNER_TEMP}/vscnlangpackupdater-${VERSION}.zip#${updater_name}" \
-            --title "VintageStory-Chinese-Language-Package ${VERSION}" \
+            --title "中文社区汉化包 ${VERSION}" \
             --notes-file "build/release-notes-${VERSION}.md" \
             $( [ "${RELEASE_KIND}" = "pre-release" ] && echo --prerelease )

@@ -3,7 +3,7 @@ using System.Net.Sockets;
 
 namespace VscnLanguagePackUpdater;
 
-internal static class ModDbConnection
+internal static class UpdateConnection
 {
     public static async ValueTask<Stream> ConnectAsync(SocketsHttpConnectionContext context, CancellationToken token)
     {
