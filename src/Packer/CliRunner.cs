@@ -1,5 +1,7 @@
 using System.Text;
 
+using static Packer.MarkdownTable;
+
 namespace Packer;
 
 public static class CliRunner
@@ -379,30 +381,6 @@ public static class CliRunner
         return string.IsNullOrWhiteSpace(contributor.Role)
             ? name
             : $"{name} ({EscapeMarkdownTableCell(contributor.Role)})";
-    }
-
-    private static string FormatLinkedName(string name, string homepage)
-    {
-        var escapedName = EscapeMarkdownTableCell(name);
-        if (string.IsNullOrWhiteSpace(homepage))
-        {
-            return escapedName;
-        }
-
-        var escapedHomepage = homepage
-            .Replace(")", "%29", StringComparison.Ordinal)
-            .Replace("(", "%28", StringComparison.Ordinal);
-        return $"[{escapedName}]({escapedHomepage})";
-    }
-
-    private static string EscapeMarkdownTableCell(string value)
-    {
-        return value
-            .Replace("\\", "\\\\", StringComparison.Ordinal)
-            .Replace("|", "\\|", StringComparison.Ordinal)
-            .Replace("\r", " ", StringComparison.Ordinal)
-            .Replace("\n", " ", StringComparison.Ordinal)
-            .Trim();
     }
 
     private sealed class ContributorStat(string name, string url)

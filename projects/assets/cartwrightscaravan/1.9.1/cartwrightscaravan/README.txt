@@ -1,1 +1,2 @@
-Cure Vapour、神麤詭末
+Cure Vapour
+神麤詭末

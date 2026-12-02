@@ -723,7 +723,9 @@ public sealed class PackerTests
         workspace.WriteText("projects/assets/example/1.0.0/examplemod/lang/zh-cn.json", "{}");
         workspace.WriteText("projects/assets/example/1.0.0/examplemod/README.txt", "Old Author");
         workspace.WriteText("projects/assets/example/2.0.0/examplemod/lang/zh-cn.json", "{}");
-        workspace.WriteText("projects/assets/example/2.0.0/examplemod/README.txt", "\uFEFF\n  HansJack、Alice  \nIgnored text");
+        const string linked = "[HansJack](https://vintagestory.top/u/hansjack)";
+        workspace.WriteText("projects/assets/example/2.0.0/examplemod/README.txt",
+            $"\uFEFF\r\n  HansJack、Alice  \r\n{linked}\r\nalice\r\nGuest\r\n[Alias](https://vintagestory.top/u/hansjack)");
         workspace.WriteText("projects/assets/example/2.0.0/othermod/lang/zh-cn.json", "{}");
         workspace.WriteText("projects/assets/example/2.0.0/othermod/README.txt", "Other | Author");
 
@@ -738,17 +740,16 @@ public sealed class PackerTests
         Assert.Equal(string.Empty, stderr.ToString());
         if (command == "describe-release")
         {
-            Assert.Contains("| 新增 | examplemod | — | 2.0.0 | HansJack、Alice |", stdout.ToString());
+            Assert.Contains($"| 新增 | examplemod | — | 2.0.0 | {linked}、Alice、Guest |", stdout.ToString());
             Assert.Contains("| 新增 | othermod | — | 2.0.0 | Other \\| Author |", stdout.ToString());
         }
         else
         {
-            Assert.Contains("| example | example | examplemod | HansJack (汉化)<br>Alice (汉化) | 2.0.0 |", stdout.ToString());
-            Assert.Contains("| HansJack | 汉化 | 1 |", stdout.ToString());
+            Assert.Contains($"| example | example | examplemod | {linked} (汉化)<br>Alice (汉化)<br>Guest (汉化) | 2.0.0 |", stdout.ToString());
+            Assert.Contains($"| {linked} | 汉化 | 1 |", stdout.ToString());
             Assert.Contains("| Alice | 汉化 | 1 |", stdout.ToString());
         }
         Assert.DoesNotContain("Old Author", stdout.ToString());
-        Assert.DoesNotContain("Ignored text", stdout.ToString());
 
         var result = await TranslationPackBuilder.BuildAsync(workspace.CreateConfig(), workspace.RootPath);
         using var archive = ZipFile.OpenRead(result.OutputZipPath);
@@ -833,14 +834,15 @@ public sealed class PackerTests
     }
 
     [Fact]
-    public void Release_ComparesLegacyGameCreditsByTranslatorName()
+    public void Release_ReportsAddingAProfileToExistingGameCredits()
     {
         var previous = new PackageRecordEntry("assets/game/lang/zh-cn.json", "game", "game", "1.22.3", "abc",
-            [new ModContributor("Hansan", "https://example.com/hansan", "Base game localization")], true);
-        var current = previous with { Contributors = [new ModContributor("Hansan", "", "汉化")] };
+            [new ModContributor("Hansan", "", "Base game localization")], true);
+        var current = previous with { Contributors = [new ModContributor("Hansan", "https://vintagestory.top/u/hansan", "汉化")] };
         var before = new PackageRecord(1, "vscnlangpack", "1.0.0", [previous]);
         var after = new PackageRecord(1, "vscnlangpack", "1.0.1", [current]);
-        Assert.Contains("本次没有翻译变更", PackageHistory.FormatChanges(after, before, "release"));
+        Assert.Contains("| 更新 | 游戏本体 | 1.22.3 | 1.22.3 | [Hansan](https://vintagestory.top/u/hansan) |",
+            PackageHistory.FormatChanges(after, before, "release"));
     }
 
     [Fact]

@@ -26,7 +26,7 @@ tests/Packer.Tests
 - `<mod-name>` 仅用于仓库内组织，不进入最终产物。
 - `<mod-version>` 表示目标模组版本，不表示游戏版本。
 - `<modid>` 必须使用被汉化模组的真实 `modid`。
-- 每个汉化目录的 `README.txt` 只需一行汉化作者，与 `lang` 文件夹同级。
+- 每个汉化目录的 `README.txt` 与 `lang` 文件夹同级，每行填写一位汉化作者。
 - `projects/game` 存放游戏本体翻译；它与模组翻译分开管理，不参与模组数量统计。
 - `projects/translation-terminology/<language>/*.json` 是按主题拆分的译名标准化术语表，用于 Weblate 术语协作。
 - `projects/dictionaries/vs-wiki/zh-cn.dictionary.json` 是从 Vintage Story Wiki 抽取的来源字典，供生成或校对术语表时参考。
@@ -62,19 +62,20 @@ projects/assets/<mod-name>/<mod-version>/<modid>/lang/en.json
 
 3. 保证 `zh-cn.json` 是合法 JSON，且根节点是对象。
 
-4. 在 `lang` 同级新建 UTF-8 编码的 `README.txt`，只写一行汉化作者，不需要字段名或其他信息。例如：
+4. 在 `lang` 同级新建 UTF-8 编码的 `README.txt`，每行填写一位汉化作者。例如文件路径为
 
    ```text
    projects/assets/hideracks/1.0.1/hideracks/README.txt
    ```
 
-   内容：
+   社区成员可附论坛个人主页，其他贡献者只写名字。
 
    ```text
-   HansJack
+   [HansJack](https://vintagestory.top/u/hansjack)
+   Alice
    ```
 
-   多名汉化作者可在同一行用 `、` 分隔，例如 `Alice、Bob`。读取第一行非空内容，忽略首尾空白和重复名字。署名按实际选中的版本和资源目录读取，并随打包记录保存。文件缺失或为空时仍可打包，汉化作者显示“未记录”。
+   打包器按实际选中的版本和资源目录读取姓名与主页，忽略空行和重复署名。同一名字同时出现纯文本和链接时保留链接。历史文件中用「、」分隔的名单也可读取。文件缺失或为空时，发布说明显示“未记录”。
 
    请按实际译文来源填写汉化作者，不要直接使用模组作者或聚合汉化包作者。引用 BetterChinese 译文时，可参考其对应模组目录中版本 `.txt` 文件的“汉化人员”记录，并保留本仓库已有的翻译贡献者；其他版本需核对译文来源，无法确认时留空。
 
@@ -100,7 +101,7 @@ projects/game/<game-version>/assets/game/lang/en.json
 
 `en.json` 不会进入语言包，用于版本比对和翻译校对。`zh-cn.json` 应为该游戏版本的完整翻译快照；更新游戏时新增版本目录，不要覆盖已发布版本的源文件。
 
-在 `projects/game/<game-version>/assets/game/README.txt` 写一行译者姓名，多人用 `、` 分隔。打包和预览都读取选中游戏版本的名单。发布说明从包内打包记录获取译者姓名。
+在 `projects/game/<game-version>/assets/game/README.txt` 按上述格式填写译者，每行一人。打包和预览都读取选中游戏版本的名单。发布说明从包内打包记录获取译者姓名和主页。
 
 默认打包配置已包含 `1.23.0-pre.2` 本体翻译。可在 `config/packer/default.json` 的 `gameTranslation` 中选择版本，设为 `null` 则只打包模组翻译：
 

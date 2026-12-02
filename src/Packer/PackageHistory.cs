@@ -85,12 +85,13 @@ public static class PackageHistory
             var status = oldEntry is null ? "新增" : newEntry is null ? "移除" :
                 !string.Equals(oldEntry.Sha256, newEntry.Sha256, StringComparison.OrdinalIgnoreCase) ||
                 (oldEntry.Version.Length > 0 && oldEntry.Version != newEntry.Version) ||
-                (previous!.SchemaVersion > 0 && !ContributorNames(oldEntry).SequenceEqual(ContributorNames(newEntry))) ? "更新" : "";
+                (previous!.SchemaVersion > 0 && !Credits(oldEntry).SetEquals(Credits(newEntry))) ? "更新" : "";
             if (status.Length == 0) continue;
             var entry = newEntry ?? oldEntry!;
             var name = entry.IsGame ? "游戏本体" : entry.ModId;
-            var credits = entry.Contributors.Length == 0 ? "未记录" : string.Join("、", entry.Contributors.Select(item => item.Name));
-            rows.Add($"| {status} | {Escape(name)} | {Escape(oldEntry?.Version ?? "—")} | {Escape(newEntry?.Version ?? "—")} | {Escape(credits)} |");
+            var credits = entry.Contributors.Length == 0 ? "未记录" :
+                string.Join("、", entry.Contributors.Select(item => MarkdownTable.FormatLinkedName(item.Name, item.Url)));
+            rows.Add($"| {status} | {Escape(name)} | {Escape(oldEntry?.Version ?? "—")} | {Escape(newEntry?.Version ?? "—")} | {credits} |");
         }
         var builder = new StringBuilder();
         builder.AppendLine($"# {PackerConfig.DefaultPackageName}");
@@ -117,8 +118,8 @@ public static class PackageHistory
         return builder.ToString();
     }
 
-    private static IEnumerable<string> ContributorNames(PackageRecordEntry entry) => entry.Contributors
-        .Select(item => item.Name).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal);
+    private static HashSet<(string Name, string Url)> Credits(PackageRecordEntry entry) =>
+        entry.Contributors.Select(item => (item.Name, item.Url)).ToHashSet();
 
     private static bool IsTranslation(string path)
     {

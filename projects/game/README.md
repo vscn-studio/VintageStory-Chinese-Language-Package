@@ -8,7 +8,7 @@
 <game-version>/assets/game/README.txt
 ```
 
-在与 `lang` 同级的 `README.txt` 中写一行译者姓名。多名译者用 `、` 分隔，例如 `HansJack、law、Aimli`。Packer 会读取所选版本的名单，将姓名写入包内打包记录，并用于发布说明和本地预览的贡献者统计。
+在与 `lang` 同级的 `README.txt` 中每行写一位译者。社区成员可写为 `[HansJack](https://vintagestory.top/u/hansjack)`，没有主页链接时只写姓名。打包器将所选版本的姓名和主页写入包内记录，供发布说明和本地预览使用。
 
 例如，游戏版本 `1.22.3` 的简体中文翻译文件路径为：
 
