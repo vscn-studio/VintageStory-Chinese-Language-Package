@@ -1,10 +1,8 @@
 {
   "game:tabname-metalcookware": "金属炊具",
-
   "item-metalpottop-*": "金属锅盖",
   "item-metalpotbottom-*": "金属锅（缺盖）",
   "item-steelwool": "钢丝棉",
-
   "block-crockmold-blue-raw": "未塑性的蓝色粘土罐头膜具",
   "block-crockmold-fire-raw": "未塑性的耐火粘土罐头膜具",
   "block-crockmold-red-raw": "未塑性的红色粘土罐头膜具",
@@ -18,12 +16,10 @@
   "block-crockmold-orange-fired": "成型的橙色罐头膜具",
   "block-crockmold-red-fired": "发霉的红色罐头膜具",
   "block-crockmold-tan-fired": "发霉的棕色罐头膜具",
-
   "metalpottemplate": "{0}金属锅",
   "dirtymetalpottemplate": "残留覆盖的 {0}金属锅",
   "cookedmetalpottemplate": "{0}残留烹饪过的食物的金属锅",
   "metalcrocktemplate": "{0}金属罐子",
-
   "metal-copper": "铜",
   "metal-brass": "黄铜",
   "metal-tinbronze": "锡铜",
@@ -44,6 +40,7 @@
   "metal-stainlesssteel": "不锈钢",
   "metal-uranium": "铀",
   "metal-zinc": "锌",
-
-  "blockdesc-dirtymetalpot-*-empty": "布满污垢无法再用于烹饪"
+  "blockdesc-dirtymetalpot-*-empty": "布满污垢无法再用于烹饪",
+  "metalpots:block-handbooktext-metalcrock": "<a href=\"handbooksearch://metal can\">金属罐</a>最多可容纳 8 份食物。将其放在地上，再手持另一个容器点击它，即可取出或加入食物。放在地上时，还可以手持<a href=\"handbook://item-solderingiron\">烙铁</a>点击金属罐，将其密封。罐子放在架子上或处于物品栏管理界面中时，也可以进行这两种操作。",
+  "metalpots:block-handbooktitle-metalcrock": "使用方法"
 }
