@@ -13,7 +13,7 @@ on:
       game_version:
         description: Target Vintage Story version for the game translation
         required: true
-        default: "1.23.0-pre.1"
+        default: "1.23.0-pre.3"
         type: string
       updater_api_version:
         description: Vintage Story server API version used to compile the updater (independent of the translation target)

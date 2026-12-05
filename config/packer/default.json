@@ -10,7 +10,7 @@
   "contentRoot": "projects/assets",
   "gameTranslation": {
     "contentRoot": "projects/game",
-    "targetVersion": "1.23.0-pre.2"
+    "targetVersion": "1.23.0-pre.3"
   },
   "outputDirectory": "build",
   "outputFileNameTemplate": "中文社区汉化包-{version}.zip",

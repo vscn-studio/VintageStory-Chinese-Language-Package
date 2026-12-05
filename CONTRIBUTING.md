@@ -103,19 +103,19 @@ projects/game/<game-version>/assets/game/lang/en.json
 
 在 `projects/game/<game-version>/assets/game/README.txt` 按上述格式填写译者，每行一人。打包和预览都读取选中游戏版本的名单。发布说明从包内打包记录获取译者姓名和主页。
 
-默认打包配置已包含 `1.23.0-pre.2` 本体翻译。可在 `config/packer/default.json` 的 `gameTranslation` 中选择版本，设为 `null` 则只打包模组翻译：
+默认打包配置已包含 `1.23.0-pre.3` 本体翻译。可在 `config/packer/default.json` 的 `gameTranslation` 中选择版本，设为 `null` 则只打包模组翻译：
 
 ```json
 "gameTranslation": {
   "contentRoot": "projects/game",
-  "targetVersion": "1.23.0-pre.2"
+  "targetVersion": "1.23.0-pre.3"
 }
 ```
 
 `targetVersion` 是精确选择，不会自动改用目录中的更高版本。打包器会读取：
 
 ```text
-projects/game/1.23.0-pre.2/assets/game/lang/zh-cn.json
+projects/game/1.23.0-pre.3/assets/game/lang/zh-cn.json
 ```
 
 并输出为：
@@ -255,7 +255,7 @@ python -m unittest discover -s tests/ReleaseWorkflow
 
 ## GitHub Actions
 
-Release 通过 `.github/workflows/release.yml` 手动触发。`game_version` 默认选择 `1.23.0-pre.1`，`include_game_translation` 默认勾选，将该版本的本体翻译加入语言包；取消勾选可只发布模组翻译。`updater_api_version` 独立指定更新器的构建 API，默认保留 `1.22.3`，不影响汉化包的目标版本。1.23.0-pre.1 的公开服务端 API 下载地址当前不可用，更新器暂沿用已有稳定版构建基准；API 版本含预发布后缀时会从 `unstable` 目录下载，否则从 `stable` 下载。版本号会按 UTC+8 当前年月和已有标签自动生成，格式为 `YY.M.N`：例如 2026 年 7 月第一次修订为 `26.7.1`；如果当前月份已有最新标签 `v26.7.8`，下一次发布为 `26.7.9`；如果进入 8 月且没有 `v26.8.*` 标签，则从 `26.8.1` 开始。
+Release 通过 `.github/workflows/release.yml` 手动触发。`game_version` 默认选择 `1.23.0-pre.3`，`include_game_translation` 默认勾选，将该版本的本体翻译加入语言包；取消勾选可只发布模组翻译。`updater_api_version` 独立指定更新器的构建 API，默认保留 `1.22.3`，不影响汉化包的目标版本。API 版本含预发布后缀时会从 `unstable` 目录下载，否则从 `stable` 下载。版本号会按 UTC+8 当前年月和已有标签自动生成，格式为 `YY.M.N`：例如 2026 年 7 月第一次修订为 `26.7.1`；如果当前月份已有最新标签 `v26.7.8`，下一次发布为 `26.7.9`；如果进入 8 月且没有 `v26.8.*` 标签，则从 `26.8.1` 开始。
 
 发布时会下载最近一次已发布的语言包 ZIP（包括预发布，按发布时间选择，跳过草稿），与本次实际打包记录对比，生成仅包含新增、更新和移除翻译的 Release 表格。第一次发布没有旧包时全部列为新增。下载或 API 查询失败会停止工作流，避免误生成全量变更。
 
