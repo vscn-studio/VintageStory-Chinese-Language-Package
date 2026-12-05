@@ -1,0 +1,6 @@
+{
+  "block-temporaltempforecaster": "时序温度预报器",
+  "blockdesc-temporaltempforecaster": "一台能预测长期气候异常的装置。右键点击即可查看今年哪些月份的气温会高于或低于平均值。",
+  "game:tabname-dynamicseasonaltemperature": "动态季节温度",
+  "game:handbook-category-dynamicseasonaltemperature": "动态季节温度"
+}

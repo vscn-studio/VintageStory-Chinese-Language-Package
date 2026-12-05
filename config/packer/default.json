@@ -16,6 +16,6 @@
   "outputFileNameTemplate": "中文社区汉化包-{version}.zip",
   "excludedProjects": [],
   "excludedModIds": [],
-  "excludedVersions": [],
+  "excludedVersions": ["immersivewoodworking/1.2.0"],
   "versionSelectionStrategy": "highest-semver"
 }

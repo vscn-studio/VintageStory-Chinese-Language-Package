@@ -211,7 +211,7 @@ public static class TranslationPackBuilder
             foreach (var versionDirectory in Directory.EnumerateDirectories(projectDirectory).OrderBy(path => path, StringComparer.OrdinalIgnoreCase))
             {
                 var targetModVersion = Path.GetFileName(versionDirectory);
-                if (excludedVersions.Contains(targetModVersion))
+                if (excludedVersions.Contains(targetModVersion) || excludedVersions.Contains($"{projectSlug}/{targetModVersion}"))
                 {
                     continue;
                 }

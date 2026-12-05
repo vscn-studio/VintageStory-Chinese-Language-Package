@@ -83,6 +83,8 @@ projects/assets/<mod-name>/<mod-version>/<modid>/lang/en.json
 
 当同一个真实 `modid` 同时存在多个目标模组版本时，打包器会默认选择最高版本；如果版本无法比较、同一归一化版本重复，或最终输出路径发生冲突，打包会直接失败并列出冲突来源。
 
+`excludedVersions` 可填写版本号以排除所有项目的该版本，也可填写 `项目目录/版本号` 以排除单个历史目录。默认配置排除了 `immersivewoodworking/1.2.0`，该目录误收录了 Logging Expanded 的旧译文。
+
 如果最高版本目录中存在 `lang/builtin`、`lang/source` 或 `lang/decompiled` 标记，打包器会跳过该模组，不会回退打包旧版本社区翻译。
 
 ## 游戏本体翻译

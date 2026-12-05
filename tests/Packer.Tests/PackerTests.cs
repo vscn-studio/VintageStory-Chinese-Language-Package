@@ -7,6 +7,25 @@ namespace Packer.Tests;
 public sealed class PackerTests
 {
     [Fact]
+    public async Task BuildAsync_ExcludesOnlyTheSpecifiedProjectVersion()
+    {
+        using var workspace = new TestWorkspace();
+        workspace.WriteText("projects/assets/woodworking/1.2.0/loggingmod/lang/zh-cn.json", "{}");
+        workspace.WriteText("projects/assets/woodworking/1.3.0/woodworking/lang/zh-cn.json", "{}");
+        workspace.WriteText("projects/assets/logging/0.3.7/loggingmod/lang/zh-cn.json", "{}");
+        workspace.WriteText("projects/assets/other/1.2.0/other/lang/zh-cn.json", "{}");
+        var config = workspace.CreateConfig();
+        config.ExcludedVersions = ["woodworking/1.2.0"];
+
+        var result = await TranslationPackBuilder.BuildAsync(config, workspace.RootPath);
+        var entries = PackageHistory.Read(result.OutputZipPath).Entries;
+
+        Assert.Equal("0.3.7", Assert.Single(entries, entry => entry.ModId == "loggingmod").Version);
+        Assert.Equal("1.3.0", Assert.Single(entries, entry => entry.ModId == "woodworking").Version);
+        Assert.Equal("1.2.0", Assert.Single(entries, entry => entry.ModId == "other").Version);
+    }
+
+    [Fact]
     public async Task BuildAsync_WritesOnlyHighestVersionAndModInfo()
     {
         using var workspace = new TestWorkspace();
