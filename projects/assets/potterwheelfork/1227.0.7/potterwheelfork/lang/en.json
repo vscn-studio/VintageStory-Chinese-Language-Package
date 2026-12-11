@@ -1,0 +1,16 @@
+{
+  "game:tabname-potterswheel": "Potter's Wheel",
+  "game:groupcode-potterswheel": "Potter's Wheel",
+  "potterwheelfork:blockhelp-potterswheel-startclay": "Start Clay Forming",
+  "potterwheelfork:blockhelp-potterswheel-addclay": "Form Clay",
+  "potterwheelfork:blockhelp-potterswheel-retrieveclay": "Retrieve Clay",
+  "game:potterwheelfork-quickstart-guide-potterswheel": "Potter's Wheel Feature",
+  "game:potterwheelfork-quickstart-title-potterswheel": "Potter's Wheel, How to Use",
+  "game:potterwheelfork-quickstart-text-potterswheel": "<font weight='bold' align='center'><a href='handbooksearch://potterswheel'>Potter's Wheel</a></font><br> \n\t To use, simply <hk>shift</hk> + <hk>rightmouse</hk> click with clay in hand to select the recipe. After a recipe is selected, use <hk>rightmouse</hk> with clay in hand to start forming the clay.\n\nThe clay can be retrieved from the wheel by using <hk>shift</hk> + <hk>rightmouse</hk> click with an empty hand.<br>\n\nPowering the wheel with mechanical power from below will double the speed of clay forming but still requires interacting with the pottery wheel. (untested).\n\nConfigurable to only clay form one item recipes for a realiztic appoach/feel (hideMultiOutputRecipes, default false).",
+  "potterwheelfork:block-potterswheel-*": "Potter's Wheel",
+  "potterwheelfork:blockdesc-potterswheel-*": "<font color=\"#99c9f9\"><i>A heavy wooden flywheel mounted beneath a smooth wooden turning head. By harnessing rotational momentum, either through steady foot-pumping or the mechanical drive of a windmill, a potter can draw raw clay upward into symmetrical vessels in a fraction of the time required by hand-coiling.</i></font><br>",
+  "potterwheelfork:Bannta Potter Wheel CONFIG": "Bannta Potter's Wheel CONFIG",
+  "potterwheelfork:voxelsPerUse": "controls how many voxels are filled per tick when forming clay (Default 1)",
+  "potterwheelfork:poweredMultiplier": "controls the multiplier applied when the wheel is powered\n\tSetting these values too high will cause glitchy behavior, \n\tI recommend keeping it so voxelsPerUse stays below ~20. (Default 2.0)",
+  "potterwheelfork:hideMultiOutputRecipes": "Set to true disables multipule items for a realistic effect (Default false)"
+}

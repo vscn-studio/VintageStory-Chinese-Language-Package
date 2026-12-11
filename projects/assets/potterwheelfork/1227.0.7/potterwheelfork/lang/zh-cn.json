@@ -1,0 +1,16 @@
+{
+  "game:tabname-potterswheel": "陶轮",
+  "game:groupcode-potterswheel": "陶轮",
+  "potterwheelfork:blockhelp-potterswheel-startclay": "开始塑形",
+  "potterwheelfork:blockhelp-potterswheel-addclay": "塑形",
+  "potterwheelfork:blockhelp-potterswheel-retrieveclay": "取回黏土",
+  "game:potterwheelfork-quickstart-guide-potterswheel": "陶轮",
+  "game:potterwheelfork-quickstart-title-potterswheel": "陶轮使用指南",
+  "game:potterwheelfork-quickstart-text-potterswheel": "<font weight='bold' align='center'><a href='handbooksearch://potterswheel'>陶轮</a></font><br>手持黏土，按住 <hk>shift</hk> 并按<hk>rightmouse</hk>选择配方。选好后，手持黏土按<hk>rightmouse</hk>即可塑形。\n\n空手按住 <hk>shift</hk> 并按<hk>rightmouse</hk>，可从陶轮上取回黏土。<br>\n\n从下方接入机械动力可使塑形速度翻倍，仍需手动操作陶轮（未经测试）。\n\n若想更贴近实际制陶过程，可将 hideMultiOutputRecipes 设为 true，仅允许每次制作一件成品的配方。默认值为 false。",
+  "potterwheelfork:block-potterswheel-*": "陶轮",
+  "potterwheelfork:blockdesc-potterswheel-*": "<font color=\"#99c9f9\"><i>光滑的木质轮盘下装着沉重的木飞轮。由脚踏或风车带动飞轮持续转动，陶工便能把黏土拉成匀称的器皿，比手工盘筑快得多。</i></font><br>",
+  "potterwheelfork:Bannta Potter Wheel CONFIG": "Bannta 陶轮设置",
+  "potterwheelfork:voxelsPerUse": "每个游戏刻填充的黏土体素数（默认 1）。",
+  "potterwheelfork:poweredMultiplier": "接入机械动力后的速度倍率（默认 2.0）。数值过高可能导致塑形异常，建议将 voxelsPerUse 保持在约 20 以下。",
+  "potterwheelfork:hideMultiOutputRecipes": "设为 true 可隐藏一次产出多件成品的配方，使制陶过程更贴近实际（默认 false）。"
+}
