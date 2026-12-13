@@ -313,7 +313,7 @@
   "game:handbook-item-usage-powdered-ore-hematite": "粉末状氧化铁，产生橙色或红色。",
   "game:handbook-item-usage-powdered-ore-ilmenite": "原钛可以添加到玻璃配料中以产生更深的颜色。",
   "game:handbook-item-usage-powdered-ore-indigo": "产生一种强效蓝色染料，无需媒染剂即可给布料染色。",
-  "game:handbook-item-usage-powdered-ore-iodine": "一种防腐剂。",
+  "game:handbook-item-usage-powdered-ore-iodine": "一种消毒剂。<br> -&gt; 安装 <font color=\"#99c9f9\"><i>Vintage Healing</i></font> 模组后即可使用。",
   "game:handbook-item-usage-powdered-ore-kernite": "用水密封在桶中，将其变成硼砂。",
   "game:handbook-item-usage-powdered-ore-lapislazuli": "将青金石研磨成细粉。产生深蓝色。",
   "game:handbook-item-usage-powdered-ore-leadoxide": "红色和黄色氧化铅的混合物。小心地加热和冷却会将其变成亮黄色和红色颜料。",

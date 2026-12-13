@@ -14,6 +14,7 @@
   "game:Requires for casting": "铸造需要",
   "game:Can be cast in": "可以铸造于",
   "game:itemcraftdesc-ingot-*": "所有金属加工的基础",
+  "game:material-eldrathium": "埃尔德拉金属",
   "material:blistersteel": "水淬钢",
   "smithingplus:setting-recoverbitsonsplit": "分裂时恢复碎片",
   "smithingplus:setting-recoverbitsonsplit-desc": "分割时回收金属碎块",

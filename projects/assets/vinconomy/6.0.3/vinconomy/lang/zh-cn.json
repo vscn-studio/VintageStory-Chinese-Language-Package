@@ -89,7 +89,7 @@
   "stall-purchase": "购买1件物品",
   "stall-purchase-bulk": "购买大量物品",
   "stall-open": "打开摊位",
-  "ledger-set": "账本设置为检索来自 {0} 的销售额",
+  "ledger-set": "已将账本绑定到此商店。",
   "dialogue-coupon-cutter": "优惠券切割器",
   "tooltip-price": "在此处放置你希望作为产品价格的物品",
   "tooltip-product": "这代表顾客将要购买的物品堆",

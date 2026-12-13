@@ -14,6 +14,7 @@
   "game:Requires for casting": "Requires for casting",
   "game:Can be cast in": "Can be cast in",
   "game:itemcraftdesc-ingot-*": "The basic of all metalworking",
+  "game:material-eldrathium": "Eldrathium",
   "material:blistersteel": "Blister Steel",
   "smithingplus:setting-recoverbitsonsplit": "Recover bits on split",
   "smithingplus:setting-recoverbitsonsplit-desc": "Recover metal bits on split",

@@ -51,7 +51,7 @@
   "block-seedbins-*": "种子箱",
   "block-mushroombasket-*": "蘑菇篮",
   "block-fruitcooler-*": "水果冷藏箱",
-  "block-icekeeper-*": "Ice Keeper",
+  "block-icekeeper-*": "储冰箱",
   "blockdesc-canhold-title": "可存放：",
   "blockdesc-canbeplacedin-title": "可放置于：",
   "blockhelp-behavior-shiftrightclickpickup": "拾取",

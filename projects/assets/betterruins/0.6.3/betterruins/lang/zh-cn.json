@@ -1,371 +1,109 @@
 {
-  "I now want to buy the map you talked about": "我现在想买你之前提到的地图。",
-  "I’ll take the map": {
-    " How much is it?": "我要这张地图。多少钱？"
-  },
-  "Not interested": {
-    " Maybe another time": "也许下次吧。"
-  },
-  "The Forlorn Hope? Tell me more": "绝望的希望？详细说说。",
+  "I now want to buy the map you talked about.": "我现在想买你之前提到的地图。",
+  "I’ll take the map. How much is it?": "我要这张地图。多少钱？",
+  "Not interested. Maybe another time.": "也许下次吧。",
+  "The Forlorn Hope? Tell me more.": "绝望的希望？详细说说。",
   "What’s so significant about this tower?": "这座塔有什么重要意义？",
-  "Yes here you go": "好的，给你。",
-  "betterruins:Ahh I see I will try to get you those gears and return": "啊，我明白了，我会尝试给你弄到那些齿轮，然后回来。",
-  "betterruins:All the finest soldiers’ tombs are adorned by those ceremonial weapons of silver and gold, so, must mean you’re a pretty capable warrior if you can get your hands on something like that": {
-    " I want you to give me a scythe forged of solid gold, and then I will share with you the location of this pit": {
-      " It’d be impractical as a tool, of course! But oh, how fun! I can already see it, hanging upon the hearth": {
-        " and the look on my colleagues’ face when I show up with it in tow will be more valuable than anything gears can buy": "所有最精锐士兵的坟墓都装饰着那些金银礼仪武器，所以，如果你能弄到那样的东西，肯定意味着你是个相当有能力的战士。我要你给我一把纯金锻造的镰刀，然后我就告诉你这个坑的位置。当然，作为工具它完全不实用！但是，哦，多有趣啊！我已经能想象它挂在壁炉上的样子了……而我拖着它出现时同事们脸上的表情，会比任何齿轮能买到的东西都珍贵。"
-      }
-    }
-  },
-  "betterruins:And one more thing": {
-    " Don't expect answers from the map - just observe the things around you, that always helped me in difficult situations like yours": "还有一件事。别指望地图会给你答案——多观察身边的事物吧。在我遇到你这样的困境时，这么做总是能帮到我。"
-  },
+  "Yes here you go.": "好的，给你。",
+  "betterruins:Ahh I see I will try to get you those gears and return.": "啊，我明白了，我会尝试给你弄到那些齿轮，然后回来。",
+  "betterruins:All the finest soldiers’ tombs are adorned by those ceremonial weapons of silver and gold, so, must mean you’re a pretty capable warrior if you can get your hands on something like that. I want you to give me a scythe forged of solid gold, and then I will share with you the location of this pit. It’d be impractical as a tool, of course! But oh, how fun! I can already see it, hanging upon the hearth... and the look on my colleagues’ face when I show up with it in tow will be more valuable than anything gears can buy.": "所有最精锐士兵的坟墓都装饰着那些金银礼仪武器，所以，如果你能弄到那样的东西，肯定意味着你是个相当有能力的战士。我要你给我一把纯金锻造的镰刀，然后我就告诉你这个坑的位置。当然，作为工具它完全不实用！但是，哦，多有趣啊！我已经能想象它挂在壁炉上的样子了……而我拖着它出现时同事们脸上的表情，会比任何齿轮能买到的东西都珍贵。",
+  "betterruins:And one more thing. Don't expect answers from the map - just observe the things around you, that always helped me in difficult situations like yours.": "还有一件事。别指望地图会给你答案——多观察身边的事物吧。在我遇到你这样的困境时，这么做总是能帮到我。",
   "betterruins:And would you like to visit it?": "那么，你想去拜访一下吗？",
-  "betterruins:Another tragic story? I don't have time": "又一个悲惨故事？我没时间。",
-  "betterruins:As they say: as they flared up, so they faded": {
-    " As far as I know, it's unlikely anyone has forced themselves to visit that place again": {
-      " After the terrible rumors that spread through the world following their failure": {
-        " I even think a tradition appeared to leave that place alone": "俗话说：其兴也勃焉，其亡也忽焉。据我所知，在他们失败之后，可怕的谣言传遍了世界，恐怕再没人强迫自己去那里了。我甚至觉得，一种不再打扰那个地方的传统已经形成。"
-      }
-    }
-  },
+  "betterruins:Another tragic story? I don't have time.": "又一个悲惨故事？我没时间。",
+  "betterruins:As they say: as they flared up, so they faded. As far as I know, it's unlikely anyone has forced themselves to visit that place again. After the terrible rumors that spread through the world following their failure. I even think a tradition appeared to leave that place alone.": "俗话说：其兴也勃焉，其亡也忽焉。据我所知，在他们失败之后，可怕的谣言传遍了世界，恐怕再没人强迫自己去那里了。我甚至觉得，一种不再打扰那个地方的传统已经形成。",
   "betterruins:Can you remind me where the location with the sun symbol was?": "[BR 任务] 你能提醒我那个有太阳符号的地点在哪里吗？",
   "betterruins:Do you know anything interesting around here?": "[BR 任务] 你知道这附近有什么有趣的事吗？",
-  "betterruins:Don’t be salty, now": "别酸溜溜的嘛。",
-  "betterruins:Don’t you fret": {
-    " I thought this might happen, so I kept another copy on hand": {
-      " You Seraphs ought to stop making up stories about having died far-away every single time you misplace your things": "别担心。我早料到会这样，所以留了个备份。你们这些Seraphs每次弄丢东西就编个死在远方的故事，该改改了。"
-    }
-  },
-  "betterruins:Eager, are you? Wise or foolish - we shall see": {
-    " This map leads to a chamber beneath the sands, once known as the Crossroads Below": {
-      " Vaulted stone, buried secrets": {
-        " It's not marked by stone, but by silence - and silence keeps its secrets well": "急切，是吧？明智还是愚蠢——我们拭目以待。这张地图指向沙地下的一间密室，曾被称为地下十字路口。拱顶石室，掩埋的秘密。它并非以石为记，而是以寂静为示 - 而寂静深藏其秘。"
-      }
-    }
-  },
-  "betterruins:Hard to imagine how it ended": "难以想象它是如何结束的……",
-  "betterruins:Heard you": {
-    " unpleasant, I'll think about it": "听说你……有些令人不快，我会考虑的。"
-  },
-  "betterruins:Here take the Meteoric Knife": "拿着这把陨石刀。",
-  "betterruins:Here you go": "给你。",
-  "betterruins:Here you go I got another copy of the map": "拿去吧，我又弄到了一份地图。",
-  "betterruins:Here’s your map, and best of luck on your journey": {
-    "\n\nGive my regards to that old friend of mine when you get there, will you?": "这是你的地图，祝你旅途顺利。\n\n到了那边，替我向那位老朋友问好，好吗？"
-  },
-  "betterruins:I agree with you": {
-    " Let's leave that place be": "我同意你的看法。我们就别管那个地方了。"
-  },
-  "betterruins:I already knew that": "我早就知道了……",
-  "betterruins:I don't really want to break tradition": {
-    " And it's quite far - I trust rumors more than my own cart for such a distance": {
-      " Yet safety comes first, it's no place for me alone": {
-        " They also say danger outlives its masters": "我并不想打破传统。而且路程相当遥远——这么远的距离，我宁可相信传闻，也不信自己的马车。然而安全第一，这地方不适合我独自前往。人们还说，危险比其主人活得更久。"
-      }
-    }
-  },
-  "betterruins:I guess they are": {
-    " I won’t pry further": "我想是的。我不会再多问了。"
-  },
-  "betterruins:I have the meteoric knife you asked for": {
-    " Here take it": "[BR Quest] 我有你要的陨石刀。给你。"
-  },
-  "betterruins:I have the pickaxe in exchange for the map with the sun": "[BR Quest] 我用镐子换取那张带有太阳标记的地图。",
-  "betterruins:I have your scythe": "[BR Quest] 我有你的镰刀。",
-  "betterruins:I lost that map you gave me": "[BR Quest] 我弄丢了你给我的那张地图。",
+  "betterruins:Don’t be salty, now.": "别酸溜溜的嘛。",
+  "betterruins:Don’t you fret. I thought this might happen, so I kept another copy on hand. You Seraphs ought to stop making up stories about having died far-away every single time you misplace your things.": "别担心。我早料到会这样，所以留了个备份。你们这些Seraphs每次弄丢东西就编个死在远方的故事，该改改了。",
+  "betterruins:Eager, are you? Wise or foolish - we shall see. This map leads to a chamber beneath the sands, once known as the Crossroads Below. Vaulted stone, buried secrets. It's not marked by stone, but by silence - and silence keeps its secrets well.": "急切，是吧？明智还是愚蠢——我们拭目以待。这张地图指向沙地下的一间密室，曾被称为地下十字路口。拱顶石室，掩埋的秘密。它并非以石为记，而是以寂静为示 - 而寂静深藏其秘。",
+  "betterruins:Hard to imagine how it ended...": "难以想象它是如何结束的……",
+  "betterruins:Heard you... unpleasant, I'll think about it.": "听说你……有些令人不快，我会考虑的。",
+  "betterruins:Here take the Meteoric Knife.": "拿着这把陨石刀。",
+  "betterruins:Here you go.": "给你。",
+  "betterruins:Here you go I got another copy of the map.": "拿去吧，我又弄到了一份地图。",
+  "betterruins:Here’s your map, and best of luck on your journey.\n\nGive my regards to that old friend of mine when you get there, will you?": "这是你的地图，祝你旅途顺利。\n\n到了那边，替我向那位老朋友问好，好吗？",
+  "betterruins:I agree with you. Let's leave that place be.": "我同意你的看法。我们就别管那个地方了。",
+  "betterruins:I already knew that...": "我早就知道了……",
+  "betterruins:I don't really want to break tradition. And it's quite far - I trust rumors more than my own cart for such a distance. Yet safety comes first, it's no place for me alone. They also say danger outlives its masters.": "我并不想打破传统。而且路程相当遥远——这么远的距离，我宁可相信传闻，也不信自己的马车。然而安全第一，这地方不适合我独自前往。人们还说，危险比其主人活得更久。",
+  "betterruins:I guess they are. I won’t pry further.": "我想是的。我不会再多问了。",
+  "betterruins:I have the meteoric knife you asked for. Here take it.": "[BR Quest] 我有你要的陨石刀。给你。",
+  "betterruins:I have the pickaxe in exchange for the map with the sun.": "[BR Quest] 我用镐子换取那张带有太阳标记的地图。",
+  "betterruins:I have your scythe.": "[BR Quest] 我有你的镰刀。",
+  "betterruins:I lost that map you gave me.": "[BR Quest] 我弄丢了你给我的那张地图。",
   "betterruins:I lost the map to the Halite Quarry!": "我把通往盐岩采石场的地图弄丢了！",
-  "betterruins:I suppose poor taste can’t be helped": "看来品味差也是没办法的事。",
-  "betterruins:I think I have a map from there": {
-    " I'm not sure it leads exactly to it, but the mark with the sun suggests otherwise": {
-      " The sun - the symbol of that place": "我想我有张来自那儿的地图...我不确定它是否恰好通往那里，但那个太阳标记却暗示着并非如此。太阳——那个地方的象征..."
-    }
-  },
-  "betterruins:I understand": {
-    " I'll step away": "我明白了。我会走开。"
-  },
+  "betterruins:I suppose poor taste can’t be helped.": "看来品味差也是没办法的事。",
+  "betterruins:I think I have a map from there... I'm not sure it leads exactly to it, but the mark with the sun suggests otherwise. The sun - the symbol of that place...": "我想我有张来自那儿的地图...我不确定它是否恰好通往那里，但那个太阳标记却暗示着并非如此。太阳——那个地方的象征...",
+  "betterruins:I understand. I'll step away.": "我明白了。我会走开。",
   "betterruins:I understand, do you have anything else?": "我明白了，你还有别的事吗？",
-  "betterruins:I want to obtain it": {
-    " I assume you need something in return?": "我想得到它。我猜你需要一些回报？"
-  },
+  "betterruins:I want to obtain it. I assume you need something in return?": "我想得到它。我猜你需要一些回报？",
   "betterruins:I will come back with a meteoric knife!": "我会带一把陨铁小刀回来！",
-  "betterruins:I'll stick to the map, thank you very much": "我还是用地图吧，非常感谢。",
-  "betterruins:I'll try to satisfy your request to prove my intentions": "我会尽力满足你的请求以证明我的意图。",
-  "betterruins:Is there one? Not too old": "有吗？别太旧的。",
+  "betterruins:I'll stick to the map, thank you very much.": "我还是用地图吧，非常感谢。",
+  "betterruins:I'll try to satisfy your request to prove my intentions.": "我会尽力满足你的请求以证明我的意图。",
+  "betterruins:Is there one? Not too old.": "有吗？别太旧的。",
   "betterruins:I’ll bring you a quern!": "我会给你带一个 石磨！",
-  "betterruins:I’ll see what I can do": "我看看我能做些什么。",
-  "betterruins:I’ll take it": {
-    " What’s your price?": "我要了。你开价多少？"
-  },
-  "betterruins:I’ll tell you, but I need to be sure that you know how to put together a quern or you’ll be left with useless halite stone": {
-    " Conveniently, I’ve also gotten very bored of the dull granite grey of my own quern": {
-      " You work on bringing me one with a prettier colour and I’ll work on drawing you up a map": {
-        " Andesite, basalt, peridotite, a quern carved from any of those three would do": "我可以告诉你，但我需要确定你知道如何组装石磨，否则你只会得到无用的岩盐矿石。正好，我也厌倦了自己石磨那单调的花岗岩灰色。你去想办法给我弄个颜色更漂亮的石磨，我来给你画张地图。安山岩、玄武岩、橄榄岩，用这三种石头中的任何一种雕刻的石磨都可以。"
-      }
-    }
-  },
-  "betterruins:I’m looking forward to it": {
-    " I’ll have the map ready when you return": "我很期待。等你回来时，我会把地图准备好。"
-  },
-  "betterruins:I’m sure I simply don’t appreciate Seraph cuisine": "我肯定我只是不欣赏塞拉弗的美食。",
-  "betterruins:I’m sure you already have a cellar to keep your foodstuffs out of the sun": {
-    " When I’m travelling around local farmsteads to stock up, though, I don’t quite have that luxury": {
-      "\n\nIt’s salt! If you use enough of it it tastes better, too": {
-        " Cured meats, pickled veggies…\nI pass by this salt mine on occasion during my travels and always take some to top off my supply": {
-          "\nIt’s been abandoned since long before I first set foot there, so I’m sure they don’t mind": "我敢肯定你已经有个地窖来存放食物，避免阳光直射。不过，当我在当地农场间四处采购时，可就没这个条件了。\n\n是盐！如果放足够多，味道也会更好。腌肉、泡菜……\n我旅途中偶尔会路过这座盐矿，总会取一些来补充我的储备。\n早在我第一次踏入那里之前，它就已经被废弃了，所以我敢肯定他们不会介意。"
-        }
-      }
-    }
-  },
-  "betterruins:I’ve dealt with worse": {
-    " What’s your price?": "更糟的情况我也应付过。你开价多少？"
-  },
+  "betterruins:I’ll see what I can do.": "我看看我能做些什么。",
+  "betterruins:I’ll take it. What’s your price?": "我要了。你开价多少？",
+  "betterruins:I’ll tell you, but I need to be sure that you know how to put together a quern or you’ll be left with useless halite stone. Conveniently, I’ve also gotten very bored of the dull granite grey of my own quern. You work on bringing me one with a prettier colour and I’ll work on drawing you up a map. Andesite, basalt, peridotite, a quern carved from any of those three would do.": "我可以告诉你，但我需要确定你知道如何组装石磨，否则你只会得到无用的岩盐矿石。正好，我也厌倦了自己石磨那单调的花岗岩灰色。你去想办法给我弄个颜色更漂亮的石磨，我来给你画张地图。安山岩、玄武岩、橄榄岩，用这三种石头中的任何一种雕刻的石磨都可以。",
+  "betterruins:I’m looking forward to it. I’ll have the map ready when you return.": "我很期待。等你回来时，我会把地图准备好。",
+  "betterruins:I’m sure I simply don’t appreciate Seraph cuisine.": "我肯定我只是不欣赏塞拉弗的美食。",
+  "betterruins:I’m sure you already have a cellar to keep your foodstuffs out of the sun. When I’m travelling around local farmsteads to stock up, though, I don’t quite have that luxury.\n\nIt’s salt! If you use enough of it it tastes better, too. Cured meats, pickled veggies…\nI pass by this salt mine on occasion during my travels and always take some to top off my supply.\nIt’s been abandoned since long before I first set foot there, so I’m sure they don’t mind.": "我敢肯定你已经有个地窖来存放食物，避免阳光直射。不过，当我在当地农场间四处采购时，可就没这个条件了。\n\n是盐！如果放足够多，味道也会更好。腌肉、泡菜……\n我旅途中偶尔会路过这座盐矿，总会取一些来补充我的储备。\n早在我第一次踏入那里之前，它就已经被废弃了，所以我敢肯定他们不会介意。",
+  "betterruins:I’ve dealt with worse. What’s your price?": "更糟的情况我也应付过。你开价多少？",
   "betterruins:I’ve got the andesite quern!": "我拿到安山岩石磨了！",
   "betterruins:I’ve got the basalt quern!": "我拿到了玄武岩石磨！",
   "betterruins:I’ve got the peridotite quern!": "我拿到了橄榄岩石磨！",
-  "betterruins:Lost it already? Hah": {
-    " No matter - here, take another": {
-      " Try not to feed this one to the wind": "这么快就丢了？哈。没关系——来，再拿一个。这次可别再让它随风而去了。"
-    }
-  },
-  "betterruins:Many have tried": {
-    " Most returned sunstruck, or didn’t return at all": {
-      " The tomb is half-consumed by the desert itself, guarded by puzzles older than the founding of Falx’s line": {
-        " Some say even the Rot turned back at its threshold": {
-          " The silence there is not natural": {
-            " It breathes": {
-              " It waits": "许多人曾尝试过。大多数回来时已中暑，或根本没能回来。陵墓半陷于沙漠之中，由比法尔克斯血脉建立之前便已存在的谜题守护。有人说，就连腐化也在其门槛前却步。那里的寂静并非自然。它在呼吸。它在等待。"
-            }
-          }
-        }
-      }
-    }
-  },
-  "betterruins:Maybe you should get rid of it, might be safer for both of us": "或许你该把它处理掉，那样对我们俩都更安全。",
-  "betterruins:More of a quarry, really": {
-    " Halite": {
-      " Gorgeous pink stone": {
-        " I’ve tried to use it for bowls to no avail, the stuff dissolves in liquids": {
-          " But if you grind it up you get salt": {
-            " As for the site itself, it’s full of decrepit buildings that I personally take wide berths around": {
-              " Leave it to the treasure hunter types to get trapped in collapsing ruins": {
-                "\n\nI don’t think you could exhaust its reserves if you tried, so I feel comfortable sharing its location with you": {
-                  " I’ve seen folks like you running up to my storefront scarfing down ten or so uncooked carrots in a single sitting": {
-                    " So it would bring me comfort knowing that you’ve got salt available, at the very least": "更像个采石场，真的。岩盐。漂亮的粉色石头。我试过用它做碗，但没用，这玩意儿会溶解在液体里。但如果你把它磨碎，就能得到盐。至于这个地点本身，到处都是破败的建筑，我个人会远远避开。让那些寻宝的家伙们去被困在坍塌的废墟里吧。\n\n我觉得你就算想耗尽它的储量也做不到，所以我放心告诉你位置。我见过像你这样的人跑到我的店门口，一口气吞下十来个生胡萝卜。所以知道你有盐可用，至少能让我感到安心。"
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  },
+  "betterruins:Lost it already? Hah. No matter - here, take another. Try not to feed this one to the wind.": "这么快就丢了？哈。没关系——来，再拿一个。这次可别再让它随风而去了。",
+  "betterruins:Many have tried. Most returned sunstruck, or didn’t return at all. The tomb is half-consumed by the desert itself, guarded by puzzles older than the founding of Falx’s line. Some say even the Rot turned back at its threshold. The silence there is not natural. It breathes. It waits.": "许多人曾尝试过。大多数回来时已中暑，或根本没能回来。陵墓半陷于沙漠之中，由比法尔克斯血脉建立之前便已存在的谜题守护。有人说，就连腐化也在其门槛前却步。那里的寂静并非自然。它在呼吸。它在等待。",
+  "betterruins:Maybe you should get rid of it, might be safer for both of us.": "或许你该把它处理掉，那样对我们俩都更安全。",
+  "betterruins:More of a quarry, really. Halite. Gorgeous pink stone. I’ve tried to use it for bowls to no avail, the stuff dissolves in liquids. But if you grind it up you get salt. As for the site itself, it’s full of decrepit buildings that I personally take wide berths around. Leave it to the treasure hunter types to get trapped in collapsing ruins.\n\nI don’t think you could exhaust its reserves if you tried, so I feel comfortable sharing its location with you. I’ve seen folks like you running up to my storefront scarfing down ten or so uncooked carrots in a single sitting. So it would bring me comfort knowing that you’ve got salt available, at the very least.": "更像个采石场，真的。岩盐。漂亮的粉色石头。我试过用它做碗，但没用，这玩意儿会溶解在液体里。但如果你把它磨碎，就能得到盐。至于这个地点本身，到处都是破败的建筑，我个人会远远避开。让那些寻宝的家伙们去被困在坍塌的废墟里吧。\n\n我觉得你就算想耗尽它的储量也做不到，所以我放心告诉你位置。我见过像你这样的人跑到我的店门口，一口气吞下十来个生胡萝卜。所以知道你有盐可用，至少能让我感到安心。",
   "betterruins:More than?": "不止？",
-  "betterruins:Not interested": {
-    " Maybe another time": "不感兴趣，下次再说吧。"
-  },
-  "betterruins:Not worth my time": "不值得我浪费时间。",
-  "betterruins:Now give me the map please": "现在请把地图给我。",
-  "betterruins:Of course": {
-    " I see": {
-      " yes, the pickaxe is solid": {
-        " I think I can trust you with more than just the map": "当然……我明白了……是的，这把镐很结实。我想我可以信任你，不只是地图而已。"
-      }
-    }
-  },
-  "betterruins:Oh, I shudder to imagine how deep you must’ve dug to get your hands on all that precious gold": {
-    " or how much time you must’ve spent sifting it from sandy shores": {
-      " Well": {
-        " Whether you’re strong enough to survive the lowest reaches of this world or patient enough to tread with utmost caution, either trait will serve you well when you head into that ruin": {
-          " You’ve more than proven yourself as far as I’m concerned": "哦，我真不敢想象你得挖多深才能弄到那么多珍贵的金子……或者你在沙滩上淘金花了多少时间。嗯。无论你是强壮到足以在这个世界最深处生存，还是有足够的耐心步步为营，这两种品质在你踏入那片废墟时都会对你大有裨益。就我看来，你已经充分证明了自己。"
-        }
-      }
-    }
-  },
-  "betterruins:Oh, it’ll look great in my kitchen! Thank you kindly for your service, and here’s your map, as promised": {
-    " I’m very thankful to have been a part of your culinary journey": "哦，它放在我的厨房里一定很好看！非常感谢你的帮助，如约，这是你的地图。我很高兴能成为你美食之旅的一部分。"
-  },
-  "betterruins:Oh, look around you! What isn’t noteworthy around here? Nature is thriving and providing for all of us, even amidst the surge of cursed ones plaguing these lands": {
-    " You adventuring types ought to sit still and appreciate that from time to time": {
-      " You remind me of my colleague, who calls themself a treasure hunter": {
-        " Recently sent me a letter about some discovery they lacked the manpower to unearth": {
-          " Fool’s errands, all in all": {
-            " I just wish they’d take the hint and accept that some things are best left buried": "哦，看看你周围！这里有什么不值得一提的吗？大自然生机勃勃，滋养着我们每个人，即使在被诅咒者肆虐这片土地的浪潮中也是如此。你们这些冒险者，真该偶尔静下心来欣赏这一点。你让我想起了我的一位同事，他自称是寻宝人。最近他给我寄了封信，说有什么发现，但缺人手去挖掘。总而言之，都是徒劳无功的傻事。我只希望他能领会这个暗示，明白有些东西最好还是埋在地下。"
-          }
-        }
-      }
-    }
-  },
-  "betterruins:Oh, quiet your yammering": {
-    " Of course it will be": {
-      " Matter of fact, it already is!\nYou’ve made me very happy": {
-        " Honestly, can’t think of anything more worthwhile than that": {
-          "\nIf you want to make me even happier, though, my storefront’s open": {
-            "?": "哦，别唠叨了。当然会的。事实上，已经是了！\n你让我非常开心。说实话，我想不出比这更值得的事了。\n不过，如果你想让我更开心，我的店面开着呢……？"
-          }
-        }
-      }
-    }
-  },
-  "betterruins:Save it for now, I'll come back later": "先留着吧，我一会儿再来。",
-  "betterruins:See, there’s somebody with a good head on their shoulders": {
-    "\nThere are exceptions to the rule, of course": {
-      " Parsnips, onions, carrots": {
-        " I could go on": {
-          "\nWhy don’t you buy some?": "看，这儿有个明白人。\n当然，凡事都有例外。欧洲防风草、洋葱、胡萝卜……我能一直数下去。\n你为啥不买点呢？"
-        }
-      }
-    }
-  },
+  "betterruins:Not interested. Maybe another time.": "不感兴趣，下次再说吧。",
+  "betterruins:Not worth my time.": "不值得我浪费时间。",
+  "betterruins:Now give me the map please.": "现在请把地图给我。",
+  "betterruins:Of course... I see... yes, the pickaxe is solid. I think I can trust you with more than just the map.": "当然……我明白了……是的，这把镐很结实。我想我可以信任你，不只是地图而已。",
+  "betterruins:Oh, I shudder to imagine how deep you must’ve dug to get your hands on all that precious gold... or how much time you must’ve spent sifting it from sandy shores. Well. Whether you’re strong enough to survive the lowest reaches of this world or patient enough to tread with utmost caution, either trait will serve you well when you head into that ruin. You’ve more than proven yourself as far as I’m concerned.": "哦，我真不敢想象你得挖多深才能弄到那么多珍贵的金子……或者你在沙滩上淘金花了多少时间。嗯。无论你是强壮到足以在这个世界最深处生存，还是有足够的耐心步步为营，这两种品质在你踏入那片废墟时都会对你大有裨益。就我看来，你已经充分证明了自己。",
+  "betterruins:Oh, it’ll look great in my kitchen! Thank you kindly for your service, and here’s your map, as promised. I’m very thankful to have been a part of your culinary journey.": "哦，它放在我的厨房里一定很好看！非常感谢你的帮助，如约，这是你的地图。我很高兴能成为你美食之旅的一部分。",
+  "betterruins:Oh, look around you! What isn’t noteworthy around here? Nature is thriving and providing for all of us, even amidst the surge of cursed ones plaguing these lands. You adventuring types ought to sit still and appreciate that from time to time. You remind me of my colleague, who calls themself a treasure hunter. Recently sent me a letter about some discovery they lacked the manpower to unearth. Fool’s errands, all in all. I just wish they’d take the hint and accept that some things are best left buried.": "哦，看看你周围！这里有什么不值得一提的吗？大自然生机勃勃，滋养着我们每个人，即使在被诅咒者肆虐这片土地的浪潮中也是如此。你们这些冒险者，真该偶尔静下心来欣赏这一点。你让我想起了我的一位同事，他自称是寻宝人。最近他给我寄了封信，说有什么发现，但缺人手去挖掘。总而言之，都是徒劳无功的傻事。我只希望他能领会这个暗示，明白有些东西最好还是埋在地下。",
+  "betterruins:Oh, quiet your yammering. Of course it will be. Matter of fact, it already is!\nYou’ve made me very happy. Honestly, can’t think of anything more worthwhile than that.\nIf you want to make me even happier, though, my storefront’s open...?": "哦，别唠叨了。当然会的。事实上，已经是了！\n你让我非常开心。说实话，我想不出比这更值得的事了。\n不过，如果你想让我更开心，我的店面开着呢……？",
+  "betterruins:Save it for now, I'll come back later.": "先留着吧，我一会儿再来。",
+  "betterruins:See, there’s somebody with a good head on their shoulders.\nThere are exceptions to the rule, of course. Parsnips, onions, carrots... I could go on.\nWhy don’t you buy some?": "看，这儿有个明白人。\n当然，凡事都有例外。欧洲防风草、洋葱、胡萝卜……我能一直数下去。\n你为啥不买点呢？",
   "betterruins:Seen anything noteworthy around lately?": "[BR任务] 最近在这附近看到什么值得注意的东西了吗？",
-  "betterruins:Show me the map": "给我看看地图。",
-  "betterruins:So I did": {
-    " They described it as a perfectly spherical crater left behind in the landscape, with dozens of sprawling tunnels opening into that pit": {
-      " Said it was infested with drifters and the likes and didn’t want to take any chances, so they asked me to send any capable warriors their way": {
-        " But what do they think little old me knows about fighting? I’d certainly not dare invite you to spar": {
-          " No, I reckon I’ll trade the location to you, for a very specific price": "于是我就去了。他们描述说，那是一个完美球形的陨坑，留在大地上，数十条蜿蜒的隧道通向那个深坑。说那里到处是游荡者之类的怪物，他们不想冒险，所以让我派些能打的勇士过去。可他们觉得我这个老家伙懂什么打斗呢？我当然不敢邀请你去比划比划。不，我想我可以用这个地点跟你做个交易，开个很具体的价码。"
-        }
-      }
-    }
-  },
-  "betterruins:Sorry, not interested": "抱歉，不感兴趣。",
-  "betterruins:Sounds grim, my condolences": {
-    " I should go": "听起来很不幸，节哀。我该走了。"
-  },
-  "betterruins:Sounds like a fairytale": "听起来像童话故事。",
-  "betterruins:Sounds worthy, but I still need to learn that": "听起来值得，但我还需要学习那个。",
-  "betterruins:Spoken like one born of purpose": {
-    " But rusty gears is not enough, not for this": {
-      " I require something rarer - something that fell from the stars": {
-        " Bring me a knife of meteoric iron": {
-          " Freshly forged": {
-            " Untouched by blood or rust": {
-              " Only then shall I entrust you with the map": "说得像是生来就肩负使命之人。但生锈的齿轮还不够，为此事还不够。我需要更稀罕之物——从星辰坠落之物。给我一把陨铁刀。刚刚锻造而成。未沾染鲜血与锈蚀。唯有那时，我才会将地图托付于你。"
-            }
-          }
-        }
-      }
-    }
-  },
-  "betterruins:Strange for you to request something like this": "你提出这样的请求还真是奇怪。",
-  "betterruins:Take the map": {
-    " May it guide you true, and may the sands be kind to your steps": "收下这张地图。愿它指引你正确的方向，也愿沙地对你的脚步温柔以待。"
-  },
+  "betterruins:Show me the map.": "给我看看地图。",
+  "betterruins:So I did. They described it as a perfectly spherical crater left behind in the landscape, with dozens of sprawling tunnels opening into that pit. Said it was infested with drifters and the likes and didn’t want to take any chances, so they asked me to send any capable warriors their way. But what do they think little old me knows about fighting? I’d certainly not dare invite you to spar. No, I reckon I’ll trade the location to you, for a very specific price.": "于是我就去了。他们描述说，那是一个完美球形的陨坑，留在大地上，数十条蜿蜒的隧道通向那个深坑。说那里到处是游荡者之类的怪物，他们不想冒险，所以让我派些能打的勇士过去。可他们觉得我这个老家伙懂什么打斗呢？我当然不敢邀请你去比划比划。不，我想我可以用这个地点跟你做个交易，开个很具体的价码。",
+  "betterruins:Sorry, not interested.": "抱歉，不感兴趣。",
+  "betterruins:Sounds grim, my condolences. I should go.": "听起来很不幸，节哀。我该走了。",
+  "betterruins:Sounds like a fairytale.": "听起来像童话故事。",
+  "betterruins:Sounds worthy, but I still need to learn that.": "听起来值得，但我还需要学习那个。",
+  "betterruins:Spoken like one born of purpose. But rusty gears is not enough, not for this. I require something rarer - something that fell from the stars. Bring me a knife of meteoric iron. Freshly forged. Untouched by blood or rust. Only then shall I entrust you with the map.": "说得像是生来就肩负使命之人。但生锈的齿轮还不够，为此事还不够。我需要更稀罕之物——从星辰坠落之物。给我一把陨铁刀。刚刚锻造而成。未沾染鲜血与锈蚀。唯有那时，我才会将地图托付于你。",
+  "betterruins:Strange for you to request something like this.": "你提出这样的请求还真是奇怪。",
+  "betterruins:Take the map. May it guide you true, and may the sands be kind to your steps.": "收下这张地图。愿它指引你正确的方向，也愿沙地对你的脚步温柔以待。",
   "betterruins:Thank you!": "谢谢你！",
   "betterruins:Thanks!": "多谢！",
-  "betterruins:Then take the map and let your own judgement guide you": {
-    " Some places are better understood in silence than in stories": "然后拿起地图，凭自己的判断前行。有些地方，沉默比故事更易领会。"
-  },
-  "betterruins:Then walk on, dreamer": {
-    " Some things are best left to the wind and to the dead": "继续前行吧，梦想家。有些事情最好留给风和逝者。"
-  },
-  "betterruins:Then you are smarter than you look": {
-    " Lesser adventurers would have disappeared into that ruin and not returned, blinded by the glimmer of gold, like so many before them": {
-      "\n\nFeel free to stick around here and browse my wares instead": {
-        " That way, you won’t go home empty-handed after all": "那你比看上去要聪明。那些不够格的冒险者早已迷失在那废墟中，一去不返，被金子的闪光蒙蔽了双眼，就像之前的许多人一样。\n\n不如留在这里，逛逛我的货品吧。这样，你至少不会空手而归。"
-      }
-    }
-  },
-  "betterruins:There are plenty of stories": {
-    " They gather like dirt on boots": {
-      " Listening to them is certainly safer than checking them": "传说数不胜数，像靴上的泥土般越积越多。听这些传说当然比亲自查探更安全。"
-    }
-  },
-  "betterruins:There are whispers, traveler": {
-    " Tales passed from one sun-scorched tongue to the next - of a place far beneath the dunes": {
-      " An ancient tomb, where four trade empires once crossed paths and secrets were locked away in silence": {
-        " It's not on any common map": {
-          " but I may possess something rare": "有流言在低语，旅人。传说从一个被烈日灼烤的口舌传到另一个——那是关于沙丘之下深处的一个地方。一座古墓，四个商贸帝国曾在此交汇，秘密在沉寂中被封存。它不在任何常见的地图上……但我或许拥有某件罕见的东西。"
-        }
-      }
-    }
-  },
-  "betterruins:There is one": {
-    " But it holds no more certainty than the others": "有一个。但它并不比其他更确定。"
-  },
-  "betterruins:There were rumors about the existence of one place": {
-    " Distant and large": {
-      " So distant that speaking of it is already an achievement": {
-        " People wanted to influence something that, as is customary, cannot really be influenced": {
-          " They wanted to muffle": {
-            " or even push away": {
-              " the screech of metal in the middle of the day, and the feeling of rust in the air": {
-                " But the world doesn't like it much when its manifestations are silenced": "曾有传言提到了一个地方的存在。遥远而辽阔。远到仅是谈论它便已是一种成就。人们想要影响某些——按常理来说——实难施加影响的事物。他们想要压制……甚至推开……那正午时分的金属尖啸，以及弥漫在空气中的锈蚀之感。但这个世界并不太喜欢自己的种种显现被噤声。"
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "betterruins:This had better be worth it": "这最好值得……",
-  "betterruins:This is definitely useful knowledge, thank you very much": "这确实是很有用的知识，非常感谢。",
-  "betterruins:Those who made it sealed themselves in, taking their names with them": {
-    " But they left warnings, etched in stone and scratched into bone": {
-      " Listen closely when you're down there": {
-        " you might still hear them": "那些成功的人将自己封禁于内，带走了他们的名字。但他们留下了警告，刻于石上，刮入骨中。当你在那下面时，仔细倾听……你或许仍能听到他们的声音。"
-      }
-    }
-  },
-  "betterruins:Typical for stories, I'm interested": "就像故事里那样，我很感兴趣。",
-  "betterruins:Very well": {
-    " Take the map, and may your steps be careful where the sun once burned brightest": "很好。带上这张地图，愿你在昔日阳光最为炽烈之处步步留心。"
-  },
-  "betterruins:Well, thank you in turn! For humouring me, and getting me this scythe": {
-    " This thing’s much heavier than it looks, and I could use someone of your faculties to carry it back to my farmhouse when I tire of trading": {
-      " But that’s nowhere in the foreseeable future! Let’s worry about right now; all those gears that are weighing you down": {
-        " Come take a look at my wares, I’ll gladly help you lighten those pockets": "好吧，那我也得谢谢你！谢谢你迁就我，还帮我找到了这把镰刀。这东西比看起来重得多，等我做买卖累了，倒需要你这样有力气的人帮我把它扛回农舍。但那在可预见的将来还早着呢！先别操心那个，眼下你口袋里的那些齿轮压得你够呛。来看看我的货物吧，我很乐意帮你给口袋减减负。"
-      }
-    }
-  },
+  "betterruins:Then take the map and let your own judgement guide you. Some places are better understood in silence than in stories.": "然后拿起地图，凭自己的判断前行。有些地方，沉默比故事更易领会。",
+  "betterruins:Then walk on, dreamer. Some things are best left to the wind and to the dead.": "继续前行吧，梦想家。有些事情最好留给风和逝者。",
+  "betterruins:Then you are smarter than you look. Lesser adventurers would have disappeared into that ruin and not returned, blinded by the glimmer of gold, like so many before them.\n\nFeel free to stick around here and browse my wares instead. That way, you won’t go home empty-handed after all.": "那你比看上去要聪明。那些不够格的冒险者早已迷失在那废墟中，一去不返，被金子的闪光蒙蔽了双眼，就像之前的许多人一样。\n\n不如留在这里，逛逛我的货品吧。这样，你至少不会空手而归。",
+  "betterruins:There are plenty of stories. They gather like dirt on boots. Listening to them is certainly safer than checking them.": "传说数不胜数，像靴上的泥土般越积越多。听这些传说当然比亲自查探更安全。",
+  "betterruins:There are whispers, traveler. Tales passed from one sun-scorched tongue to the next - of a place far beneath the dunes. An ancient tomb, where four trade empires once crossed paths and secrets were locked away in silence. It's not on any common map... but I may possess something rare.": "有流言在低语，旅人。传说从一个被烈日灼烤的口舌传到另一个——那是关于沙丘之下深处的一个地方。一座古墓，四个商贸帝国曾在此交汇，秘密在沉寂中被封存。它不在任何常见的地图上……但我或许拥有某件罕见的东西。",
+  "betterruins:There is one. But it holds no more certainty than the others.": "有一个。但它并不比其他更确定。",
+  "betterruins:There were rumors about the existence of one place. Distant and large. So distant that speaking of it is already an achievement. People wanted to influence something that, as is customary, cannot really be influenced. They wanted to muffle... or even push away... the screech of metal in the middle of the day, and the feeling of rust in the air. But the world doesn't like it much when its manifestations are silenced.": "曾有传言提到了一个地方的存在。遥远而辽阔。远到仅是谈论它便已是一种成就。人们想要影响某些——按常理来说——实难施加影响的事物。他们想要压制……甚至推开……那正午时分的金属尖啸，以及弥漫在空气中的锈蚀之感。但这个世界并不太喜欢自己的种种显现被噤声。",
+  "betterruins:This had better be worth it...": "这最好值得……",
+  "betterruins:This is definitely useful knowledge, thank you very much.": "这确实是很有用的知识，非常感谢。",
+  "betterruins:Those who made it sealed themselves in, taking their names with them. But they left warnings, etched in stone and scratched into bone. Listen closely when you're down there... you might still hear them.": "那些成功的人将自己封禁于内，带走了他们的名字。但他们留下了警告，刻于石上，刮入骨中。当你在那下面时，仔细倾听……你或许仍能听到他们的声音。",
+  "betterruins:Typical for stories, I'm interested.": "就像故事里那样，我很感兴趣。",
+  "betterruins:Very well. Take the map, and may your steps be careful where the sun once burned brightest.": "很好。带上这张地图，愿你在昔日阳光最为炽烈之处步步留心。",
+  "betterruins:Well, thank you in turn! For humouring me, and getting me this scythe. This thing’s much heavier than it looks, and I could use someone of your faculties to carry it back to my farmhouse when I tire of trading. But that’s nowhere in the foreseeable future! Let’s worry about right now; all those gears that are weighing you down. Come take a look at my wares, I’ll gladly help you lighten those pockets.": "好吧，那我也得谢谢你！谢谢你迁就我，还帮我找到了这把镰刀。这东西比看起来重得多，等我做买卖累了，倒需要你这样有力气的人帮我把它扛回农舍。但那在可预见的将来还早着呢！先别操心那个，眼下你口袋里的那些齿轮压得你够呛。来看看我的货物吧，我很乐意帮你给口袋减减负。",
   "betterruins:What would that price be?": "那代价是什么？",
   "betterruins:Where is it?": "它在哪儿？",
   "betterruins:Who made it?": "是谁造的？",
   "betterruins:Why hasn't anyone gone after it?": "为什么没人去找过它？",
-  "betterruins:Why, thank you for entertaining my request": {
-    " Remember to stock up on food before you leave, it won’t do you any good to go prospecting on an empty stomach": "哎呀，谢谢你满足我的请求。记住在你离开前储备好食物，饿着肚子去探矿对你没有任何好处。"
-  },
-  "betterruins:Yes, but not exactly payment": {
-    " A confirmation of your abilities": {
-      " Show that you can handle good metal - bring me an iron pickaxe you forged yourself": {
-        " If you're going there, better not go without purpose or craftsmanship": "是的，但算不上报酬。这是对你能力的确认。展示你能驾驭优质金属 - 给我一把你亲手锻造的铁镐。要是打算去那儿，可别没个目的也没点手艺就上路。"
-      }
-    }
-  },
-  "betterruins:Yes, knowledge and items you'll need there": {
-    " Considering the different rumors, the danger seems to still live there": {
-      " You'll need equipment that can withstand an unexpected strike": {
-        " You'll need fire - it doesn't burn willingly there, so take enough torches": {
-          " Also - support, something to brace yourself against if the ground trembles": {
-            " And medicine - absolutely": {
-              " The pain from those events has most likely remained there, and the place will gladly share it with any visitor": {
-                " Perhaps even with the first visitor": "是的，那里有你所需的知识与物品。考虑到种种传闻，危险似乎仍盘踞在那里。你需要能抵御意外袭击的装备。你需要火焰——那里的火不易点燃，所以带上足够的火把。此外——支撑物，当地面震颤时能让你稳住身形的东西。还有药品——绝对需要。那些事件留下的痛苦很可能仍残留在那里，而那个地方会乐意与任何访客分享。也许甚至包括第一位访客……"
-              }
-            }
-          }
-        }
-      }
-    }
-  },
-  "betterruins:Yes, my appreciation of nature doesn’t end at all that sticks out of the ground, but my skills don’t lend themselves particularly well to working metal": {
-    " This might be my only opportunity to see something like this, let alone own it for myself! And I don’t intend to squander it if you’re interested in that ruin": {
-      " Trader’s mindset, I suppose": {
-        " I just can't help myself! Speaking of trade, are you buying?": "没错，我对自然的欣赏绝不仅限于那些露出地面的东西，但我的技能并不特别擅长加工金属。这可能是我唯一能见到这种东西的机会，更别说自己拥有了！如果你对那个遗迹感兴趣，我可不打算浪费这个机会。我想，这就是商人的思维吧。我就是控制不住自己！说到交易，你要买东西吗？"
-      }
-    }
-  },
-  "betterruins:You don’t know good eating": "你不懂美食。",
+  "betterruins:Why, thank you for entertaining my request. Remember to stock up on food before you leave, it won’t do you any good to go prospecting on an empty stomach.": "哎呀，谢谢你满足我的请求。记住在你离开前储备好食物，饿着肚子去探矿对你没有任何好处。",
+  "betterruins:Yes, but not exactly payment. A confirmation of your abilities. Show that you can handle good metal - bring me an iron pickaxe you forged yourself. If you're going there, better not go without purpose or craftsmanship.": "是的，但算不上报酬。这是对你能力的确认。展示你能驾驭优质金属 - 给我一把你亲手锻造的铁镐。要是打算去那儿，可别没个目的也没点手艺就上路。",
+  "betterruins:Yes, knowledge and items you'll need there. Considering the different rumors, the danger seems to still live there. You'll need equipment that can withstand an unexpected strike. You'll need fire - it doesn't burn willingly there, so take enough torches. Also - support, something to brace yourself against if the ground trembles. And medicine - absolutely. The pain from those events has most likely remained there, and the place will gladly share it with any visitor. Perhaps even with the first visitor...": "是的，那里有你所需的知识与物品。考虑到种种传闻，危险似乎仍盘踞在那里。你需要能抵御意外袭击的装备。你需要火焰——那里的火不易点燃，所以带上足够的火把。此外——支撑物，当地面震颤时能让你稳住身形的东西。还有药品——绝对需要。那些事件留下的痛苦很可能仍残留在那里，而那个地方会乐意与任何访客分享。也许甚至包括第一位访客……",
+  "betterruins:Yes, my appreciation of nature doesn’t end at all that sticks out of the ground, but my skills don’t lend themselves particularly well to working metal. This might be my only opportunity to see something like this, let alone own it for myself! And I don’t intend to squander it if you’re interested in that ruin. Trader’s mindset, I suppose. I just can't help myself! Speaking of trade, are you buying?": "没错，我对自然的欣赏绝不仅限于那些露出地面的东西，但我的技能并不特别擅长加工金属。这可能是我唯一能见到这种东西的机会，更别说自己拥有了！如果你对那个遗迹感兴趣，我可不打算浪费这个机会。我想，这就是商人的思维吧。我就是控制不住自己！说到交易，你要买东西吗？",
+  "betterruins:You don’t know good eating.": "你不懂美食。",
   "betterruins:You mentioned a discovery?": "你提到了一项发现？",
   "betterruins:You mentioned a salt mine?": "你提到了一座盐矿？",
-  "betterruins:You probably wander the world a lot": {
-    " Heard many stories?": "[BR 任务] 你大概经常在世界各地游历。听过很多故事吗？"
-  },
-  "betterruins:You truly have it": {
-    " A blade that sings of the forge and starlight": {
-      " You’ve earned this": "你真的拥有它了...一把吟唱着熔炉与星光的利刃。这是你应得的。"
-    }
-  },
+  "betterruins:You probably wander the world a lot. Heard many stories?": "[BR 任务] 你大概经常在世界各地游历。听过很多故事吗？",
+  "betterruins:You truly have it... A blade that sings of the forge and starlight. You’ve earned this.": "你真的拥有它了...一把吟唱着熔炉与星光的利刃。这是你应得的。",
   "betterruins:[BR Quest] Do you have any tips for preserving food?": "[BR 任务] 你有什么保存食物的窍门吗？",
   "betterruins:item-handbooktext-betterruins:br-schematic-alchemist": "<strong>发现于</strong>\n任何废墟中稀有",
   "betterruins:item-handbooktext-betterruins:br-schematic-ancient": "<strong>发现于</strong>\n任何废墟中稀有",
@@ -446,27 +184,17 @@
   "dialogue-strategy1": "我总是在寻找，从其他商人、顾客和在这个领域漫游的勇敢宝藏猎人那里获取它们。",
   "dialogue-strategy2": "说到宝藏，你现在在寻找什么特别的东西吗？",
   "dialogue-strategy3": "有趣的是你问这个！我有一个长期客户的特别请求。他们正在寻找一个大型完整的地球仪，作为给朋友的礼物。你觉得在你的旅行中可能会遇到这样的东西吗？",
-  "dialogue-strategy4": {
-    "1": "我会留意大型地球仪。",
-    "2": "我现在很忙，抱歉。也许下次吧。"
-  },
+  "dialogue-strategy4.1": "我会留意大型地球仪。",
+  "dialogue-strategy4.2": "我现在很忙，抱歉。也许下次吧。",
   "dialogue-strategy5": "我欣赏你的热情。请放心，如果你找到这样的宝藏，我会慷慨地奖励你。",
   "dialogue-takeglobe": "你找到了地球仪？！我明白了。让我仔细看看这件非凡的作品。\n\n（他仔细检查地球仪，用手指追踪复杂的线条，研究褪色的地图。）\n\n",
   "femursnappervillage_spawn_chance": "FemurSnappers村庄生成机会",
   "forestvillage_spawn_chance": "森林村庄生成机会",
-  "game:Alright, save me the trouble": {
-    " Here's four gears": "行，省得我费事。给你四个齿轮。"
-  },
-  "game:Excellent": {
-    " Thank you for the business": "太好了。感谢您的惠顾。"
-  },
-  "game:Here, I've marked on a map where you might find one of them": {
-    " He had set up a small outpost there last time I passed by": "喏，我在地图上标了个点，你或许能在那里找到他们中的一个。上回路过时，他在那儿建了个小哨站。"
-  },
-  "game:Kind of you to ask, traveler": {
-    " It's {{npcname}}": "旅行者，多谢关心。我是{{npcname}}。"
-  },
-  "game:No thanks, I don't have much to spare": "不用了，谢谢，我没什么多余的。",
+  "game:Alright, save me the trouble. Here's four gears.": "行，省得我费事。给你四个齿轮。",
+  "game:Excellent. Thank you for the business.": "太好了。感谢您的惠顾。",
+  "game:Here, I've marked on a map where you might find one of them. He had set up a small outpost there last time I passed by.": "喏，我在地图上标了个点，你或许能在那里找到他们中的一个。上回路过时，他在那儿建了个小哨站。",
+  "game:Kind of you to ask, traveler. It's {{npcname}}.": "旅行者，多谢关心。我是{{npcname}}。",
+  "game:No thanks, I don't have much to spare.": "不用了，谢谢，我没什么多余的。",
   "game:blockdesc-door-1x2heavy-aged": "这扇 门 已经生锈，无法打开。",
   "game:blockdesc-door-1x3heavy-aged": "这扇门已经生锈，无法打开。",
   "game:blockdesc-door-2x4heavy-aged": "这扇门已经生锈，无法打开。",
