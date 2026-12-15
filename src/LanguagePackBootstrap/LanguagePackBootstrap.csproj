@@ -8,6 +8,9 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="VintagestoryAPI" HintPath="$(VintageStoryDir)/VintagestoryAPI.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(VintageStoryDir)/Lib/0Harmony.dll" Private="false" />
+    <EmbeddedResource Include="../../projects/assets/sheydermod/2.1.1/sheydermod/lang/en.json"
+                      LogicalName="sheydermod.en.json" WithCulture="false" />
     <Compile Include="../Updater/*.cs" Exclude="../Updater/LanguagePackUpdaterModSystem.cs" />
   </ItemGroup>
 </Project>
