@@ -10,8 +10,8 @@ namespace HansJack.ModpackLocalization;
 /// <summary>Localizes reviewed UI strings in two assemblies without replacing their files.</summary>
 public sealed class LocalizationBridge : ModSystem
 {
-    private const string PatchId = "hansjackmodpacklocalization";
-    private Harmony? harmony;
+    private const string StandaloneId = "hansjackmodpacklocalization";
+    private readonly List<Harmony> patches = new();
     private static readonly Dictionary<string, string> Catalog = LoadCatalog();
     private static readonly MethodInfo TranslateMethod = typeof(LocalizationBridge).GetMethod(nameof(Translate))!;
 
@@ -20,18 +20,29 @@ public sealed class LocalizationBridge : ModSystem
 
     public override void StartPre(ICoreAPI api)
     {
-        harmony = new Harmony(PatchId);
-        foreach (var target in new[] { ("crawlanddive", "CrawlandDive"), ("progressivebleeding", "ProgressiveBleeding") })
+        // Older modpacks may already supply this bridge as a separate client mod.
+        if (Mod.Info.ModID != StandaloneId && api.ModLoader.IsModEnabled(StandaloneId)) return;
+        Localize(api, "crawlanddive", "0.2.5", "CrawlAndDive.ModSystem");
+        Localize(api, "progressivebleeding", "1.7.1", "ProgressiveBleeding.ConfigGuiSystem");
+    }
+
+    private void Localize(ICoreAPI api, string modId, string version, string systemName)
+    {
+        if (api.ModLoader.GetMod(modId)?.Info?.Version != version) return;
+        var system = api.ModLoader.GetModSystem(systemName);
+        if (system == null) return;
+
+        var patcher = new Harmony($"{Mod.Info.ModID}.{modId}");
+        try
         {
-            if (!api.ModLoader.IsModEnabled(target.Item1)) continue;
-            var assembly = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(a => a.GetName().Name == target.Item2);
-            if (assembly == null)
-            {
-                api.Logger.Warning("[HansJack] Could not find {0} for localization.", target.Item1);
-                continue;
-            }
-            var count = ApplyPatches(harmony, assembly);
-            api.Logger.Notification("[HansJack] Localized {0} method(s) in {1}.", count, target.Item1);
+            var count = ApplyPatches(patcher, system.GetType().Assembly);
+            patches.Add(patcher);
+            api.Logger.Notification("[VSCN] Localized {0} method(s) in {1}.", count, modId);
+        }
+        catch (Exception ex)
+        {
+            patcher.UnpatchAll(patcher.Id);
+            api.Logger.Warning("[VSCN] {0} localization unavailable: {1}", modId, ex);
         }
     }
 
@@ -94,7 +105,7 @@ public sealed class LocalizationBridge : ModSystem
 
     public override void Dispose()
     {
-        harmony?.UnpatchAll(PatchId);
-        harmony = null;
+        foreach (var patcher in patches) patcher.UnpatchAll(patcher.Id);
+        patches.Clear();
     }
 }

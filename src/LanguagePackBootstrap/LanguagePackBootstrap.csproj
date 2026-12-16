@@ -11,6 +11,8 @@
     <Reference Include="0Harmony" HintPath="$(VintageStoryDir)/Lib/0Harmony.dll" Private="false" />
     <EmbeddedResource Include="../../projects/assets/sheydermod/2.1.1/sheydermod/lang/en.json"
                       LogicalName="sheydermod.en.json" WithCulture="false" />
+    <Compile Include="../ModpackLocalizationBridge/LocalizationBridge.cs" />
+    <EmbeddedResource Include="../ModpackLocalizationBridge/catalog.json" LogicalName="modpack.catalog.json" />
     <Compile Include="../Updater/*.cs" Exclude="../Updater/LanguagePackUpdaterModSystem.cs" />
   </ItemGroup>
 </Project>

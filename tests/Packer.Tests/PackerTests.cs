@@ -1,4 +1,6 @@
 using System.IO.Compression;
+using System.Reflection.Metadata;
+using System.Reflection.PortableExecutable;
 using System.Text.Json;
 using Packer;
 
@@ -6,6 +8,25 @@ namespace Packer.Tests;
 
 public sealed class PackerTests
 {
+    [Fact]
+    public async Task BuildAsync_IncludesLocalizationBridgeAndCatalogInBootstrap()
+    {
+        using var workspace = new TestWorkspace();
+        workspace.WriteText("projects/assets/crawlanddive/0.2.5/crawlanddive/lang/zh-cn.json", "{}");
+        var result = await TranslationPackBuilder.BuildAsync(workspace.CreateConfig(), workspace.RootPath);
+        using var archive = ZipFile.OpenRead(result.OutputZipPath);
+        using var entry = archive.GetEntry("vscnlangpackbootstrap.dll")!.Open();
+        using var dll = new MemoryStream();
+        await entry.CopyToAsync(dll);
+        dll.Position = 0;
+        using var pe = new PEReader(dll);
+        var metadata = pe.GetMetadataReader();
+        Assert.Contains(metadata.TypeDefinitions, handle =>
+            metadata.GetString(metadata.GetTypeDefinition(handle).Name) == "LocalizationBridge");
+        Assert.Contains(metadata.ManifestResources, handle =>
+            metadata.GetString(metadata.GetManifestResource(handle).Name) == "modpack.catalog.json");
+    }
+
     [Fact]
     public async Task BuildAsync_ExcludesOnlyTheSpecifiedProjectVersion()
     {

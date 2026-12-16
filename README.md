@@ -18,6 +18,8 @@
 3. 启动游戏后，语言包会以 `vscnlangpack` 这个模组 ID 被识别，并覆盖你已安装且受支持模组的对应简体中文语言文件。
 4. 客户端会从 GitHub Releases 补装缺少的配套模组，看到安装提示后重启游戏。
 
+汉化包内置 [Crawl&Dive 0.2.5 和 Progressive Bleeding 1.7.1 的客户端适配](src/ModpackLocalizationBridge/README.md)，可翻译匍匐与飞扑警告、快捷键名称和出血模组的设置界面。无需另装独立适配补丁或修改服务器。
+
 ## 自动更新模组
 
 中文社区汉化包（`vscnlangpack`）会从本仓库的 GitHub Releases 补装或更新中文社区汉化包更新器（`vscnlangpackupdater`）。更新器也会从同一发布页补装或更新汉化包。两者都会检查最新正式版，并根据模组 ID 和版本识别已有安装，支持改过文件名的 ZIP 和自定义模组目录。

@@ -3,6 +3,8 @@ using System.Runtime.Loader;
 using System.Text.Json;
 using HarmonyLib;
 using HansJack.ModpackLocalization;
+using Vintagestory.API.Common;
+using Vintagestory.API.Common.Entities;
 using Vintagestory.API.Config;
 
 // Run against the installed versions' actual DLLs, without starting a game world.
@@ -33,8 +35,18 @@ void Run()
         foreach (var row in JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(files[0]))!) zh[mid + ":" + row.Key] = row.Value;
     }
     var service = new TranslationService("zh-cn", null!);
-    typeof(TranslationService).GetField("entryCache", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(service, zh);
-    typeof(TranslationService).GetField("loaded", BindingFlags.Instance | BindingFlags.NonPublic)!.SetValue(service, true);
+    // Load the domain-qualified keys through the public API on both 1.22 and 1.23.
+    var assets = Directory.CreateTempSubdirectory();
+    try
+    {
+        var lang = assets.CreateSubdirectory("game/lang");
+        File.WriteAllText(Path.Combine(lang.FullName, "zh-cn.json"), JsonSerializer.Serialize(zh));
+        service.PreLoad(assets.FullName);
+    }
+    finally
+    {
+        assets.Delete(recursive: true);
+    }
     Lang.AvailableLanguages["zh-cn"] = service;
     Lang.ChangeLanguage("zh-cn");
     foreach (var (source, key) in catalog) Check(LocalizationBridge.Translate(source) == zh[key], "Catalog lookup: " + source);
@@ -52,6 +64,29 @@ void Run()
         Check(count > 0, "Applied patches to " + assembly.GetName().Name);
         methods += count;
         Console.WriteLine($"{assembly.GetName().Name}: {count} patched methods");
+        if (assembly.GetName().Name == "CrawlandDive")
+        {
+            var guard = assembly.GetType("CrawlAndDive.EnvironmentGuard")!.GetMethod("IsBlockedByActivity")!;
+            var entity = new EntityAgent();
+            foreach (var (activity, code, warning) in new[]
+            {
+                (EnumEntityActivity.Fly, "flying", "飞行时无法匍匐。"),
+                (EnumEntityActivity.Glide, "gliding", "滑翔时无法匍匐。"),
+                (EnumEntityActivity.Swim, "swimming", "游泳时无法匍匐。"),
+                (EnumEntityActivity.FloorSitting, "floorsit", "坐下时无法匍匐。"),
+                (EnumEntityActivity.Mounted, "mounted", "骑乘时无法匍匐。"),
+                (EnumEntityActivity.SneakMode, "sneaking", "潜行时无法匍匐。"),
+                (EnumEntityActivity.None, "liquid", "在水中无法匍匐。")
+            })
+            {
+                entity.CurrentControls = activity;
+                entity.FeetInLiquid = code == "liquid";
+                object?[] parameters = [null, entity, null, null];
+                Check((bool)guard.Invoke(null, parameters)!, "Blocked activity: " + code);
+                Check((string)parameters[2]! == "cad_crawl_" + code, "Unchanged error code: " + code);
+                Check((string)parameters[3]! == warning, "Translated warning: " + code);
+            }
+        }
         if (assembly.GetName().Name != "ProgressiveBleeding") continue;
         var configType = assembly.GetType("ProgressiveBleeding.BleedingConfig")!;
         var config = Activator.CreateInstance(configType)!;

@@ -7,7 +7,7 @@
     <VintageStoryDir Condition="'$(VintageStoryDir)' == ''">$(VINTAGE_STORY)</VintageStoryDir>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../../src/ModpackLocalizationBridge/ModpackLocalizationBridge.csproj" />
+    <ProjectReference Include="../../src/LanguagePackBootstrap/LanguagePackBootstrap.csproj" />
     <Reference Include="VintagestoryAPI" HintPath="$(VintageStoryDir)/VintagestoryAPI.dll" Private="true" />
     <Reference Include="0Harmony" HintPath="$(VintageStoryDir)/Lib/0Harmony.dll" Private="true" />
   </ItemGroup>
