@@ -1,0 +1,10 @@
+{
+  "ashes:setting_enable_potash_crafting": "允许制作钾肥",
+  "ashes:setting_enable_potash_crafting_comment": "开启后，可将湿木灰烘干制成钾肥。",
+  "ashes:settings_title_crafting_recipes": "灰烬之谷 - 合成配方",
+  "game:handbook-item-usage-bark-ash": "将木灰放入水中浸提，再将浸提液浓缩、干燥，即可制成钾肥。",
+  "game:handbook-item-usage-bark-ash-solution": "将溶液浓缩成<a href=\"handbook://item-em:ash-organic-wood-sludge\">木灰泥</a>，再烘干制成钾肥。",
+  "ashes:item-plantdebris-seagrass": "新鲜海草",
+  "ashes:item-plantdebris-seaweed": "新鲜海藻",
+  "ashes:item-plantdebris-kelp": "新鲜海带"
+}

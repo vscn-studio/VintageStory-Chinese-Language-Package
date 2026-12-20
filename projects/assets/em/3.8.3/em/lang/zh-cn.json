@@ -36,7 +36,7 @@
   "game:handbook-item-usage-ash-organic-plant-sludge": "用中火干燥，变成<a href=\"handbook://item-em:powdered-ore-soda\">纯碱</a>。",
   "em:item-ash-organic-wood-sludge": "木灰泥",
   "em:itemdesc-ash-organic-wood-sludge": "浓缩湿润的有机木灰。",
-  "game:handbook-item-usage-ash-organic-wood-sludge": "用中火干燥，变成<a href=\"handbook://item-potash\">钾碱</a>。",
+  "game:handbook-item-usage-ash-organic-wood-sludge": "用中火烘干可制成<a href=\"handbook://item-potash\">钾肥</a>。",
   "em:item-ash-organic-tang-sludge": "海藻灰泥",
   "em:itemdesc-ash-organic-tang-sludge": "浓缩湿润的有机海藻和海带灰。",
   "game:handbook-item-usage-ash-organic-tang-sludge": "可以变成<a href=\"handbook://item-em:powdered-ore-iodine\">碘</a>。",
