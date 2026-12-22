@@ -36,7 +36,7 @@
   "gambeson armor": "软甲",
   "hammer head": "锤头",
   "hoe": "锄",
-  "hoe head": "镐头",
+  "hoe head": "锄头",
   "hunter backpack": "猎人背包",
   "improvised body armor": "简易胸甲",
   "ink and quill": "墨水和笔",
@@ -84,5 +84,17 @@
   "tool mold": "工具模具",
   "tools": "工具",
   "tools and weapons": "工具",
-  "weapons": "武器"
+  "weapons": "武器",
+  "bearded axe": "胡须斧",
+  "bearded axe head": "胡须斧头",
+  "battle axe head": "战斧头",
+  "long axe head": "长柄斧头",
+  "double-headed battle axe head": "双刃战斧头",
+  "hatchet": "手斧",
+  "hatchet head": "手斧头",
+  "wooden club": "木制棒槌",
+  "iron powder": "铁粉",
+  "flanged mace": "棱翼钉头锤",
+  "blister steel": "渗碳钢",
+  "sabre": "军刀"
 }
