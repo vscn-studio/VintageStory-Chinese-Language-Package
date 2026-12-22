@@ -71,6 +71,7 @@ public sealed class PackerTests
               "item.new": "new version"
             }
             """);
+        workspace.WriteText("projects/assets/carryon/1.2.0/carryon/README.txt", "[Alice](https://example.org/alice)\nBob\nAlice");
 
         var result = await TranslationPackBuilder.BuildAsync(workspace.CreateConfig(), workspace.RootPath);
 
@@ -83,8 +84,19 @@ public sealed class PackerTests
             .OrderBy(name => name, StringComparer.Ordinal)
             .ToArray();
         Assert.Equal(
-            ["assets/carryon/lang/zh-cn.json", PackageHistory.RecordFileName, "modicon.png", "modinfo.json", "vscnlangpackbootstrap.dll"],
+            ["CONTRIBUTORS.txt", "LICENSE", "assets/carryon/lang/zh-cn.json", PackageHistory.RecordFileName, "modicon.png", "modinfo.json", "vscnlangpackbootstrap.dll"],
             entryNames);
+
+        using var contributorReader = new StreamReader(archive.GetEntry("CONTRIBUTORS.txt")!.Open());
+        var contributorContent = await contributorReader.ReadToEndAsync();
+        Assert.Contains("- Alice <https://example.org/alice>", contributorContent, StringComparison.Ordinal);
+        Assert.Contains("- Bob", contributorContent, StringComparison.Ordinal);
+        Assert.Equal(1, contributorContent.Split("Alice", StringSplitOptions.None).Length - 1);
+        Assert.Contains("VSCN Studio Team", contributorContent, StringComparison.Ordinal);
+        using var licenseReader = new StreamReader(archive.GetEntry("LICENSE")!.Open());
+        var licenseContent = await licenseReader.ReadToEndAsync();
+        Assert.Contains("MIT License", licenseContent, StringComparison.Ordinal);
+        Assert.Contains("Copyright (c) 2026 VSCN Studio Team", licenseContent, StringComparison.Ordinal);
 
         using var translationReader = new StreamReader(archive.GetEntry("assets/carryon/lang/zh-cn.json")!.Open());
         var translationContent = await translationReader.ReadToEndAsync();
@@ -296,7 +308,7 @@ public sealed class PackerTests
             .Select(entry => entry.FullName)
             .OrderBy(name => name, StringComparer.Ordinal)
             .ToArray();
-        Assert.Equal([PackageHistory.RecordFileName, "modicon.png", "modinfo.json", "vscnlangpackbootstrap.dll"], entryNames);
+        Assert.Equal(["CONTRIBUTORS.txt", "LICENSE", PackageHistory.RecordFileName, "modicon.png", "modinfo.json", "vscnlangpackbootstrap.dll"], entryNames);
     }
 
     [Theory]
@@ -793,7 +805,7 @@ public sealed class PackerTests
 
         var result = await TranslationPackBuilder.BuildAsync(workspace.CreateConfig(), workspace.RootPath);
         using var archive = ZipFile.OpenRead(result.OutputZipPath);
-        Assert.Equal(6, archive.Entries.Count);
+        Assert.Equal(8, archive.Entries.Count);
         Assert.DoesNotContain(archive.Entries, entry => entry.FullName.EndsWith("README.txt"));
     }
 
@@ -967,6 +979,7 @@ public sealed class PackerTests
         {
             RootPath = Path.Combine(Path.GetTempPath(), "vscn-packer-tests", Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(Path.Combine(RootPath, "projects", "assets"));
+            File.WriteAllText(Path.Combine(RootPath, "LICENSE"), "MIT License\n\nCopyright (c) 2026 VSCN Studio Team\n");
         }
 
         public string RootPath { get; }

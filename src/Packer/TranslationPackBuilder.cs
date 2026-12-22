@@ -57,7 +57,7 @@ public static class TranslationPackBuilder
 
         try
         {
-            await CreateZipAsync(tempZipPath, config, validated, cancellationToken);
+            await CreateZipAsync(tempZipPath, config, validated, repositoryRoot, cancellationToken);
             ReplaceOutputAtomically(tempZipPath, outputZipPath);
         }
         catch
@@ -357,6 +357,7 @@ public static class TranslationPackBuilder
         string zipPath,
         PackerConfig config,
         IReadOnlyCollection<ValidatedTranslation> translations,
+        string repositoryRoot,
         CancellationToken cancellationToken)
     {
         await using var stream = new FileStream(zipPath, FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None);
@@ -380,6 +381,19 @@ public static class TranslationPackBuilder
                 cancellationToken);
         }
 
+        var licensePath = Path.Combine(repositoryRoot, "LICENSE");
+        if (!File.Exists(licensePath))
+        {
+            throw new PackerException($"Missing MIT license file: {licensePath}");
+        }
+
+        var licenseEntry = archive.CreateEntry("LICENSE", CompressionLevel.Optimal);
+        await using (var licenseStream = licenseEntry.Open())
+        await using (var licenseFile = File.OpenRead(licensePath))
+        {
+            await licenseFile.CopyToAsync(licenseStream, cancellationToken);
+        }
+
         var record = new PackageRecord(1, config.ModId, config.PackageVersion, translations.Select(translation =>
         {
             var selected = translation.Selected;
@@ -392,6 +406,44 @@ public static class TranslationPackBuilder
         await using (var recordStream = recordEntry.Open())
         {
             await JsonSerializer.SerializeAsync(recordStream, record, PackageHistory.JsonOptions, cancellationToken);
+        }
+
+        var contributors = record.Entries
+            .SelectMany(entry => entry.Contributors)
+            .Select(contributor => contributor.Name is "Aimli" or "艾米莉"
+                ? contributor with { Name = "Aimli（艾米莉）" }
+                : contributor)
+            .GroupBy(contributor => contributor.Name.Trim(), StringComparer.OrdinalIgnoreCase)
+            .Select(group => group.FirstOrDefault(contributor => !string.IsNullOrWhiteSpace(contributor.Url)) ?? group.First())
+            .OrderBy(contributor => contributor.Name, StringComparer.OrdinalIgnoreCase)
+            .ToArray();
+        var contributorText = new System.Text.StringBuilder()
+            .AppendLine("贡献者名单")
+            .AppendLine()
+            .AppendLine("以下名单根据本包实际收录的翻译署名合并整理。各项目的具体署名见 assets/vscnlangpack/config/package-record.json。")
+            .AppendLine()
+            .AppendLine("翻译贡献者")
+            .AppendLine();
+        foreach (var contributor in contributors)
+        {
+            contributorText.Append("- ").Append(contributor.Name);
+            if (!string.IsNullOrWhiteSpace(contributor.Url))
+            {
+                contributorText.Append(" <").Append(contributor.Url).Append('>');
+            }
+            contributorText.AppendLine();
+        }
+        if (contributors.Length == 0)
+        {
+            contributorText.AppendLine("当前包内译文没有记录个人署名。");
+        }
+        contributorText.AppendLine().AppendLine("项目维护与版权").AppendLine().AppendLine("VSCN Studio Team");
+
+        var contributorsEntry = archive.CreateEntry("CONTRIBUTORS.txt", CompressionLevel.Optimal);
+        await using (var contributorsStream = contributorsEntry.Open())
+        {
+            var content = System.Text.Encoding.UTF8.GetBytes(contributorText.ToString());
+            await contributorsStream.WriteAsync(content, cancellationToken);
         }
 
         foreach (var translation in translations)

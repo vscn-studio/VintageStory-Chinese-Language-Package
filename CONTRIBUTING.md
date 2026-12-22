@@ -214,12 +214,14 @@ build/中文社区汉化包-<version>.zip
 modinfo.json
 modicon.png
 vscnlangpackbootstrap.dll               （检查和补装更新器）
+LICENSE                                 （MIT 许可证与版权声明）
+CONTRIBUTORS.txt                        （按实际入包译文合并的贡献者名单）
 assets/vscnlangpack/config/package-record.json  （本次实际入包记录）
 assets/game/lang/zh-cn.json             （启用游戏本体翻译时）
 assets/<真实modid>/lang/zh-cn.json
 ```
 
-打包记录包含每份入包译文的资源路径、目标版本、SHA-256 和汉化作者，与译文一起写入 ZIP。保留不同版本的 ZIP，即可比较前后打包结果：
+打包记录包含每份入包译文的资源路径、目标版本、SHA-256 和汉化作者，与译文一起写入 ZIP。根目录的 `CONTRIBUTORS.txt` 汇总实际入包译文署名，并单独列出项目维护与版权方。`LICENSE` 会随每次打包写入 ZIP。保留不同版本的 ZIP，即可比较前后打包结果：
 
 ```powershell
 dotnet run --project src/Packer -- pack --config config/packer/default.json --package-version 26.11.2
