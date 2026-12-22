@@ -2,6 +2,13 @@
 
 这是一个面向 Vintage Story 游戏本体与模组汉化的聚合语言包仓库。
 
+[![Downloads](https://img.shields.io/github/downloads/vscn-studio/VintageStory-Chinese-Language-Package/total?style=flat-square&label=Downloads)](https://github.com/vscn-studio/VintageStory-Chinese-Language-Package/releases)
+[![Release](https://img.shields.io/github/v/release/vscn-studio/VintageStory-Chinese-Language-Package?style=flat-square&label=Translation)](https://github.com/vscn-studio/VintageStory-Chinese-Language-Package/releases)
+[![Contributors](https://img.shields.io/github/contributors/vscn-studio/VintageStory-Chinese-Language-Package?style=flat-square)](https://github.com/vscn-studio/VintageStory-Chinese-Language-Package/graphs/contributors)
+[![Stars](https://img.shields.io/github/stars/vscn-studio/VintageStory-Chinese-Language-Package?style=flat-square)](https://github.com/vscn-studio/VintageStory-Chinese-Language-Package/stargazers)
+[![License](https://img.shields.io/github/license/vscn-studio/VintageStory-Chinese-Language-Package?style=flat-square)](LICENSE)
+![Language](https://img.shields.io/badge/Language-Simplified%20Chinese-blue?style=flat-square)
+
 ## 相关页面
 
 | 名称 | 地址 |
