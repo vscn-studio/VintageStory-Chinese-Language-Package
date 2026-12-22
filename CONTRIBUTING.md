@@ -257,10 +257,12 @@ python -m unittest discover -s tests/ReleaseWorkflow
 
 ## GitHub Actions
 
+模组最新版本检查由 `.github/workflows/mod-version-check.yml` 在汉化资源变更时、每日定时和手动触发。工作流从汉化目录读取真实模组 ID，查询 Vintage Story 模组库 API，并在 Actions 摘要与构建产物中生成汉化版本和模组库最新版本对照表。
+
 Release 通过 `.github/workflows/release.yml` 手动触发。`game_version` 默认选择 `1.23.0-pre.3`，`include_game_translation` 默认勾选，将该版本的本体翻译加入语言包；取消勾选可只发布模组翻译。`updater_api_version` 独立指定更新器的构建 API，默认保留 `1.22.3`，不影响汉化包的目标版本。API 版本含预发布后缀时会从 `unstable` 目录下载，否则从 `stable` 下载。版本号会按 UTC+8 当前年月和已有标签自动生成，格式为 `YY.M.N`：例如 2026 年 7 月第一次修订为 `26.7.1`；如果当前月份已有最新标签 `v26.7.8`，下一次发布为 `26.7.9`；如果进入 8 月且没有 `v26.8.*` 标签，则从 `26.8.1` 开始。
 
 发布时会下载最近一次已发布的语言包 ZIP（包括预发布，按发布时间选择，跳过草稿），与本次实际打包记录对比，生成仅包含新增、更新和移除翻译的 Release 表格。第一次发布没有旧包时全部列为新增。下载或 API 查询失败会停止工作流，避免误生成全量变更。
 
-ZIP 内的 `README.md` 使用同一份变更说明。Release 不再生成全量模组清单，也不查询模组站最新版本。模组作者、中文名和主页不再需要手工维护。
+ZIP 内的 `README.md` 使用同一份变更说明。Release 说明只列出本次发生变更的译文。模组库最新版本检测由独立工作流生成，不影响 Release 说明。
 
 构建产物为 `中文社区汉化包-<version>.zip` 和 `中文社区汉化包更新器-<version>.zip`。GitHub 发布页用这两个中文名显示附件，下载链接分别使用 `vscnlangpack-<version>.zip` 和 `vscnlangpackupdater-<version>.zip`，避免 GitHub 规范化文件名后重名。
