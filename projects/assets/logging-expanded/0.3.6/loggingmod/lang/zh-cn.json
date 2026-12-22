@@ -104,7 +104,7 @@
   "loggingmod:block-sawhorseframe-*": "大型木棍框架",
   "loggingmod:wi-sawhorseframe-bowl": "添加一个碗以制作加热架框架。",
   "loggingmod:block-handbooktext-loggingmod:sawhorseframe-*": "一个由木棍制成的原始锯木架框架，用于制作原始锯木架或树干加热架。制作方法：将 18 根木棍堆成一堆，用刀右键点击制作框架",
-  "loggingmod:block-handbooktext-loggingmod:resinrack-*-*": "一个原始架子，放在火上后可以加热树干以排出树脂，也可以将木材烧焦以作美观用途。制作方法：将 18 根木棍堆成一堆，用刀右键点击。然后添加一个碗，并用 6 根绳子绑扎制成树干加热架。可以放在火坑上，按住 Ctrl + <strong><hk>右键</hk></strong> 放在火坑顶部。",
+  "loggingmod:block-handbooktext-loggingmod:resinrack-*-*": "一个原始架子，放在火上后可以加热树干以排出树脂，也可以将木材烧焦以作美观用途。制作方法：将 18 根木棍堆成一堆，用刀右键点击。然后添加一个碗，并用 6 根绳子绑扎制成树干加热架。可以放在火坑上，按住 Ctrl + <strong><hk>rightmouse</hk></strong> 放在火坑顶部。",
   "loggingmod:treetrunk-info-branches": "{0} 根树枝（用刀移除）",
   "loggingmod:treetrunk-branches-first": "先用刀移除树枝",
   "loggingmod:wi-treetrunk-knife": "按住以移除树枝（获得木棍）",
@@ -272,7 +272,7 @@
   "loggingmod:treetrunk-info-charred": "烧焦",
   "loggingmod:wi-heatingrackframe-bind": "用 6 根绳子绑扎以组装树干加热架",
   "introduction-title": "制作机制：伐木扩展",
-  "introduction-text": "欢迎来到伐木扩展。在这里我们将引导你了解此模组的内容。首先，你会注意到当你砍倒一棵树时，不再获得原木，而是获得树干。这些大型的多方块树干包含了你从树上砍下的所有原木，以及任何木棍和树脂！\n\n首先，将树干放在地上，用刀按住 <strong><hk>右键</hk></strong> 去除树枝！然后你可以用斧头收获原木，用锯子获得木板，但请注意，这只是原版 Vintage Story 效率的一半！\n\n为了提高效率，你需要制作一个 <a href=\"handbook://block-loggingmod:sawhorse-north\">原始锯木架</a>。这将提高你的原木和木板产量。同时，你还需要制作一个 <a href=\"handbook://block-loggingmod:splittinglog-oak\">劈柴桩</a>，用斧头生产柴火，用锯子生产支撑梁。\n\n在设置过程中，你可以使用 <a href=\"handbook://block-loggingmod:stickstorage\">原始木棍储存</a> 储存多余的木棍，并使用 <a href=\"handbook://block-loggingmod:resinrack-fire-north\">树干加热架</a> 从松木和金合欢木树干中收集树脂。\n\n一旦你稳固进入铜器时代，你可以制作标准 <a href=\"handbook://block-loggingmod:sawhorsestandard-oak-copper-north\">锯木架</a> 来提高木板产量。然后，随着铁的到来，通过建造 <a href=\"handbook://block-loggingmod:sawhorseadvanced-oak-north\">高级锯木架</a> 和 <a href=\"handbook://block-loggingmod:advancedsplittinglog-oak\">高级劈柴桩</a> 实现最高产量。你还可以通过建造 <a href=\"handbook://block-loggingmod:trunkstorage-oak-empty-north\">树干储物架</a> 来改善树干储存和运输，它可以被携带并运输在帆船以及 Cartwright 模组的手推车中！",
+  "introduction-text": "欢迎来到伐木扩展。在这里我们将引导你了解此模组的内容。首先，你会注意到当你砍倒一棵树时，不再获得原木，而是获得树干。这些大型的多方块树干包含了你从树上砍下的所有原木，以及任何木棍和树脂！\n\n首先，将树干放在地上，用刀按住 <strong><hk>rightmouse</hk></strong> 去除树枝！然后你可以用斧头收获原木，用锯子获得木板，但请注意，这只是原版 Vintage Story 效率的一半！\n\n为了提高效率，你需要制作一个 <a href=\"handbook://block-loggingmod:sawhorse-north\">原始锯木架</a>。这将提高你的原木和木板产量。同时，你还需要制作一个 <a href=\"handbook://block-loggingmod:splittinglog-oak\">劈柴桩</a>，用斧头生产柴火，用锯子生产支撑梁。\n\n在设置过程中，你可以使用 <a href=\"handbook://block-loggingmod:stickstorage\">原始木棍储存</a> 储存多余的木棍，并使用 <a href=\"handbook://block-loggingmod:resinrack-fire-north\">树干加热架</a> 从松木和金合欢木树干中收集树脂。\n\n一旦你稳固进入铜器时代，你可以制作标准 <a href=\"handbook://block-loggingmod:sawhorsestandard-oak-copper-north\">锯木架</a> 来提高木板产量。然后，随着铁的到来，通过建造 <a href=\"handbook://block-loggingmod:sawhorseadvanced-oak-north\">高级锯木架</a> 和 <a href=\"handbook://block-loggingmod:advancedsplittinglog-oak\">高级劈柴桩</a> 实现最高产量。你还可以通过建造 <a href=\"handbook://block-loggingmod:trunkstorage-oak-empty-north\">树干储物架</a> 来改善树干储存和运输，它可以被携带并运输在帆船以及 Cartwright 模组的手推车中！",
   "loggingmod:handbook-category-loggingmod": "伐木扩展",
   "handbook-category-loggingmod:category": "伐木扩展"
 }

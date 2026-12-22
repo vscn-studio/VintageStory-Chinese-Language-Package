@@ -173,7 +173,7 @@
 	"thecritterpack:block-crafted-wildducknest": "人工鸭巢",		
 	"thecritterpack:block-big-wildducknest": "野生鸭巢",	
 	"thecritterpack:handbooktitle-nestpoint": "用途",
-	"thecritterpack:handbooktext-nestpoint": "将巢穴放置在雌鸭可以到达的位置。鸭子会优先在巢穴中产蛋，而不是<br>在地上。一旦巢穴中有5枚蛋，一只抱窝的鸭子就会坐下来孵化这些蛋，<br>直到它们孵化。<br><br>为了产下可孵化的蛋，鸭子必须有雄鸭配种！鸭子必须<a href=\"handbook://block-trough-genericwood-small-ns\">喂饱</a>才会产蛋！抱窝的鸭子需要填饱肚子才能坐窝一整天！<br><br>如果所有巢穴都被占用，鸭子可能会在地上产蛋，这些蛋可以被捡起。玩家也可以通过< hk>右键点击</hk>从巢穴中收集蛋。",
+	"thecritterpack:handbooktext-nestpoint": "将巢穴放置在雌鸭可以到达的位置。鸭子会优先在巢穴中产蛋，而不是<br>在地上。一旦巢穴中有5枚蛋，一只抱窝的鸭子就会坐下来孵化这些蛋，<br>直到它们孵化。<br><br>为了产下可孵化的蛋，鸭子必须有雄鸭配种！鸭子必须<a href=\"handbook://block-trough-genericwood-small-ns\">喂饱</a>才会产蛋！抱窝的鸭子需要填饱肚子才能坐窝一整天！<br><br>如果所有巢穴都被占用，鸭子可能会在地上产蛋，这些蛋可以被捡起。玩家也可以通过<hk>rightmouse</hk>-点击从巢穴中收集蛋。",
 	
 	"item-creature-thecritterpack:bird-crow-adult": "乌鸦（成年）",
 	"item-creature-thecritterpack:bird-crow-baby": "乌鸦（幼鸟）",

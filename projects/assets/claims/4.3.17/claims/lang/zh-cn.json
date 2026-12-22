@@ -1,8 +1,6 @@
 {
-  //RIGHTS
   "you_dont_have_right_for_that_command": "你没有权限使用该命令。",
 
-  //PLOT
   "plot_already_claimed": "该地块已被认领。",
   "plot_has_been_claimed": "地块 {0}/{1} 已认领。已支付 {2}。",
   "plot_has_been_claimed_by_player_paid": "地块已认领，已支付 {0}。",
@@ -21,7 +19,6 @@
   "need_number_of_summon": "需要传送点编号。",
   "plot_has_owner_already": "该地块已有所有者。",
   "map_plot_price": "地块价格：{0}",
-  //CITY
   "map_plot_city_name": "城市：{0}",
   "city_is_now_open": "城市现已开放。",
   "city_is_now_closed": "城市现已关闭。",
@@ -95,7 +92,6 @@
   "gui-city-payment": "下次城市付款：{0}",
   "city_delete_reason_debt_is_too_high": "城市债务过高 - {0}",
   "player-next-payment": "下次付款：{0}",
-  //ALLIANCE
   "alliance_was_deleted": "联盟 {0} 已删除。",
   "alliance_fee_too_high": "费用过高，最高为 {0}。",
   "alliane_fee_set_to": "联盟费用已设为 {0}。",
@@ -155,7 +151,6 @@
   "we_captured_plot": "我们占领了 {0} 的一个地块！",
   "city_destroyed_by_war": "城市 {0} 已在战争中被 {1} 摧毁！",
   "we_destroyed_city": "我们摧毁了城市 {0}！",
-  //INVITATION
   "player_disagreed_with_invitation_to_city": "玩家 {0} 拒绝了加入城市 {1} 的邀请。",
   "player_already_invited_to_city": "玩家已经被邀请加入该城市。",
   "invitation_to_city_was_sent": "城市邀请已发送给 {0}",
@@ -170,7 +165,6 @@
   "your_city_was_invited_to_alliance": "你的城市被邀请加入联盟 {0}",
   "invitation_to_alliance_was_sent": "加入城市 {0} 的邀请已发送",
   "city_joined_alliance": "城市已加入联盟 {0}",
-  //PLOTSGROUP
   "you_were_invited_to_group": "你被城市 {0} 的 {1} 邀请加入地块组。",
   "need_group_name": "需要组名称。",
   "no_such_group": "找不到地块组。",
@@ -183,7 +177,6 @@
   "you_left_plotsgroup": "你已离开地块组 {0}。",
   "your_plotsgroups": "你的地块组：",
   "invlaid_group_name": "组名称无效。",
-  //PLAYER
   "no_such_player_info": "没有该玩家的信息",
   "not_name_of_player": "请提供玩家名称。",
   "player_has_city_already": "玩家已经拥有城市。",
@@ -200,7 +193,6 @@
   "you_escaped_prison": "你逃出了监狱。",
   "new_player_greetings": "欢迎，{0}。",
   "can_not_add_yourself_as_friend": "你不能将自己添加为好友。",
-  //GENERAL
   "name_already_taken": "该名称已被使用。",
   "not_enough_money": "资金不足。",
   "can_not_kick_yourself": "不能踢出自己",
@@ -256,30 +248,23 @@
   "blast_flag_set_to": "爆炸标记已设为 {0}。",
   "new_day_log_msg": "新的一天到了",
 
-  //AGREEMENT
   "agreement_timeout": "确认已超时",
   "help_agreement_new_city": "要创建新城市，请输入：/{0}",
   "help_agreement_new_alliance": "要创建新联盟，请输入：/{0}",
   "no_agreements_awaits": "确认列表为空。",
   "help_agreement_delete_city": "要移除城市：/{0}",
 
-  //MOD
   "mod_default_mark": "[领地] ",
 
-  //BATTLE
   "battle_started_with": "与联盟 {0} 的战斗已开始。",
   "battle_ended_with": "与联盟 {0} 的战斗已结束。",
   "blockhelp-flag-set": "挂上旗帜",
-  //TELEPORTATION
   "teleportation_canceled": "传送已取消",
-
 
   "player_has_been_added_to_criminals": "玩家 {0} 已加入罪犯名单。",
   "player_has_been_removed_from_criminals": "玩家 {0} 已从罪犯名单移除。",
   "you_were_added_criminals_in_city": "你在 {0} 被标记为罪犯。",
-  //ADMIN
 
-  //PLOT
   "plot_owner": "所有者：{0}。",
   "default": "默认地块",
   "custom_plottax": "地块税：{0}。",
@@ -301,7 +286,6 @@
   "cannot_remove_from_group": "不能从地块组中移除该地块。",
   "not_your_city": "你无权在这座城市中这么做",
 
-  //RANK
   "no_such_city_rank": "没有这种城市头衔。",
   "rank_added_to_player": "{0} 现在拥有头衔 {1}。",
   "rank_removed_from_player": "头衔 {0} 已从 {1} 移除。",
@@ -313,34 +297,28 @@
   "player_ranks": "{0} 的头衔：",
   "rank_added": "头衔已添加。",
   "rank_removed": "头衔已移除。",
-  //FORMAT
   "rank_format_command": "/city rank add/remove rankname nickname",
-  //SUMMON
   "summon_canceled": "传送已取消。",
   "summon_point_set_to": "传送点已设为 {0}。",
   "you_will_be_summoned": "你将在 {0} 秒后被传送。",
   "summon_point_name_set_to": "传送点名称已设为 {0}",
-  //INNERCLAIM
   "flag_now_has_value": "标记 {0} 现在为 {1}。",
   "need_claim_number_flag_value": "要更改标记，需要内部领地编号、权限类型和值[on/off]。",
   "not_valid_number": "内部领地编号无效。",
   "too_much_inner_claims": "当前地块的内部领地过多。",
   "plot_owner_or_mayor_needed": "你必须是城市市长或地块所有者。",
   "only_for_tavern": "只能在酒馆地块中创建内部地块。",
-  //CLAIMSEXT
   "city_can_be_created_only_using_document": "请使用文书创建新城市。",
   "color_was_set_to": "地块颜色已改为 {0}。",
   "too_much_taverns": "城市中的酒馆过多。（上限 {0}）",
   "only_for_mayor": "只有市长可以使用该命令。",
   "no_color": "地图中没有这种颜色。",
-  //WORLD
   "world_pvp_everywhere": "全世界 PVP：{0}",
   "world_fire_everywhere": "全世界火势蔓延：{0}",
   "world_blast_everywhere": "全世界爆炸：{0}",
   "world_pvp_forbidden": "全世界禁止 PVP：{0}",
   "world_fire_forbidden": "全世界禁止火势蔓延：{0}",
   "world_blast_forbidden": "全世界禁止爆炸：{0}",
-  //ECONOMY
   "economy_there_is_no_city_in_this_plot": "该地块内没有城市。",
   "economy_different_name_city_plot_sign": "告示牌上的名称不是该地块所属城市的名称。",
   "economy_you_need_to_be_mayor": "你不是这座城市的市长。",
@@ -366,7 +344,6 @@
   "economy_virtual_city_deposit_error": "存入城市账户时发生意外错误，账户缺失或手中没有货币？",
   "economy_money_transaction_error": "交易失败。",
   "economy_no_city": "没有城市。",
-  //PRISON
   "prison_cell_created": "新监狱牢房已创建。",
   "movementgui-city-name": "~{0}~",
   "movementgui-wild-lands": "荒野",
@@ -394,7 +371,6 @@
   "gui-kick-button": "踢出",
   "gui-kick-select-player": "选择玩家：",
   "gui-agree-button": "同意",
-  "gui-enter-player-name": "输入玩家名称：",
   "gui-kick-player-from-plotsgroup": "将 {0} 从 {1} 踢出？",
   "gui-claim-plot-plotsgroup": "为地块组 {0} 认领地块？",
   "gui-unclaim-plot-plotsgroup": "为地块组 {0} 放弃认领地块？",
@@ -615,7 +591,6 @@
   "gui-conflict-letter-from": "来自：{0}（{1}）",
   "gui-conflict-letter-to": "发往：{0}（{1}）",
   "gui-conflict-exp-date": "有效期：{0}",
-  //blocks
   "cantempleblock-desc": "用于在神殿地块设置城市重生点。",
   "cantempleblock-gravestone-1": "墓碑",
   "cantempleblock-gravestone-2": "墓碑",
@@ -623,11 +598,9 @@
   "cantempleblock-gravestone-4": "墓碑",
   "cantempleblock-gravestone-5": "墓碑",
   "block-flagpole": "旗杆",
-  //DISCOVERY
   "ingamediscovery-battle-start": "与 {0} 的战斗已开始",
   "ingamediscovery-battle-end": "与 {0} 的战斗已结束",
   "too_close_to_forbidden_area": "距离禁区太近",
-  //UNION
   "union_already_exists": "同盟已存在",
   "union_denied": "同盟已被拒绝",
   "no_union_found": "未找到同盟",
@@ -642,13 +615,11 @@
   "gui-select-union-to-leave-title": "选择要离开的同盟：",
   "gui-allies-list": "盟友：{0}",
 
-  //SORT
   "gui-citylist-sort-default": "默认",
   "gui-citylist-sort-oldest": "最早",
   "gui-citylist-sort-population": "人口",
   "gui-citylist-sort-plots": "地块",
 
-  //MISSING KEYS
   "alliance_has_sent_conflict_letter": "联盟 {0} 已发送冲突信函。",
   "alliance_not_a_leader": "你不是联盟盟主。",
   "alliance_wont_be_created": "联盟不会被创建。",
@@ -732,10 +703,8 @@
   "gui_day_friday": "星期五",
   "gui_day_saturday": "星期六",
 
-  //PLOT TYPES
   "farm_plot_type": "农田",
 
-  //PLOT
   "no_plots_here": "这里没有找到地块。",
   "not_for_sale": "该地块不出售。",
   "has_plot_group": "该地块属于某个地块组。",
@@ -743,7 +712,6 @@
   "invalid_plot_name": "地块名称无效。",
   "have_to_be_owner_or_mayor": "你必须是地块所有者或城市市长。",
 
-  //CITY
   "has_alliance_already": "城市已经有联盟。",
   "city_name_is_already_taken": "该城市名称已被使用。",
   "need_name_and_color": "请提供名称和颜色。",
@@ -754,27 +722,22 @@
   "not_a_mayor": "你不是市长。",
   "not_claimed": "该地块未被认领。",
 
-  //PLAYER
   "player_has_city": "玩家已经拥有城市。",
   "you_are_not_prisoned": "你不在监狱中。",
   "need_player_name": "请提供玩家名称。",
   "need_to_be_citizen": "你必须是市民。",
 
-  //RANK
   "rank_already_exists": "该名称的头衔已存在。",
   "no_such_rank": "未找到这样的头衔。",
 
-  //PRISON
   "prison_cell_removed": "监狱牢房已移除。",
   "no_cell_found": "未找到监狱牢房。",
   "already_added_as_criminal": "玩家已经是罪犯。",
 
-  //SUMMON
   "name_cannot_be_empty": "名称不能为空。",
   "need_unique_name": "该名称已被使用。",
   "summon_point_not_found": "未找到传送点。",
 
-  //PLOTSGROUP
   "too_much_plot_groups": "地块组数量已达上限。",
   "group_already_exists": "该名称的组已存在。",
   "already_in_the_group": "玩家已经在该组中。",
@@ -782,10 +745,8 @@
   "different_groups": "地块属于其他组。",
   "need_name_for_group_and_player": "请提供组名称和玩家名称。",
 
-  //ADMIN
   "try_pos": "请提供一个位置。",
 
-  //CITY LOG
   "gui-city-log-title": "城市纪事",
   "gui-city-log-tooltip": "城市纪事",
   "gui-city-log-empty": "尚无记录事件。",
@@ -800,7 +761,6 @@
   "log-alliance-joined": "城市已加入联盟 {0}。",
   "log-alliance-left": "城市已离开联盟 {0}。",
 
-  //CITY MAP
   "gui-city-map-title": "城市地图",
   "gui-city-map-tooltip": "城市地图",
   "gui-city-map-empty": "没有可显示的地块。",
@@ -827,14 +787,12 @@
   "gui-plot-type-desc-tournament": "竞技场地块。这里始终启用 PVP。",
   "gui-plot-type-desc-temple": "神殿地块。拥有玩家重生点。",
 
-  //ADMIN GUI - shared
   "gui-admin-apply": "应用",
   "gui-admin-cancel": "取消",
   "gui-admin-force-nday": "强制下一天",
   "gui-admin-force-nhour": "强制下一小时",
   "gui-admin-force-backup": "强制备份",
 
-  //ADMIN GUI - cities
   "gui-admin-cities-title": "[管理员] 城市管理",
   "gui-admin-cities-subtitle": "创建、配置和管理服务器上的所有城市。",
   "gui-admin-new-city": "新城市：",
@@ -893,7 +851,6 @@
   "gui-admin-delete-city-warn": "这将永久删除这座城市的所有地块、市民和冲突记录！",
   "gui-admin-confirm-delete": "确认删除",
 
-  //ADMIN GUI - war
   "gui-admin-war-title": "[管理员] 战争与冲突",
   "gui-admin-war-subtitle": "强制开始战争并覆盖计划战斗日期。",
   "gui-admin-parties": "参与方",
@@ -922,7 +879,6 @@
   "gui-admin-force-nday-tooltip": "立即触发下一天事件（日常税费等）。",
   "gui-admin-force-nhour-tooltip": "立即触发下一小时事件。",
 
-  //ADMIN GUI - world
   "gui-admin-world-title": "[管理员] 世界设置",
   "gui-admin-world-subtitle": "覆盖所有城市和地块级设置的全局规则。",
   "gui-admin-world-loading": "正在从服务器加载世界标记...",
@@ -945,7 +901,6 @@
   "gui-admin-nhour-world-tooltip": "立即推进到下一个游戏小时。",
   "gui-admin-backup-world-tooltip": "立即写入一份领地数据库备份。",
 
-  //ADMIN GUI - player & plot
   "gui-admin-player-plot-title": "[管理员] 玩家与地块",
   "gui-admin-player-plot-subtitle": "诊断玩家，并直接编辑你当前位置的地块。",
   "gui-admin-player-diag": "玩家诊断",

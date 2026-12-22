@@ -123,7 +123,6 @@
     "gem-name-amethyst": "紫水晶",
     "gem-name-topaz": "黄玉",
 
-
     "item-gem-rough-chipped-diamond": "小型粗糙钻石",
     "item-gem-rough-flawed-diamond": "中型粗糙钻石",
     "item-gem-rough-normal-diamond": "大型粗糙钻石",
@@ -248,12 +247,9 @@
   "item-gem-rough-flawed-tourmalinewatermelon": "中型粗糙西瓜碧玺",
   "item-gem-rough-normal-tourmalinewatermelon": "大型粗糙西瓜碧玺",
 
-
   "item-gem-rough-chipped-pearl": "小型珍珠",
   "item-gem-rough-flawed-pearl": "中型珍珠",
   "item-gem-rough-normal-pearl": "大型珍珠",
-
-  //Cut gems
 
     "item-gem-cut-exquisite-diamond": "大型切制钻石",
     "item-gem-cut-flawless-diamond": "中型切制钻石",
@@ -291,7 +287,6 @@
     "item-gem-cut-flawless-amethyst": "中型切制紫水晶",
     "item-gem-cut-normal-amethyst": "小型切制紫水晶",
 
-
     "item-gem-cut-exquisite-uranium": "大型切制铀",
     "item-gem-cut-flawless-uranium": "中型切制铀",
     "item-gem-cut-normal-uranium": "小型切制铀",
@@ -323,7 +318,6 @@
     "item-gem-cut-exquisite-garnetalmandine": "大型切制铁铝榴石",
     "item-gem-cut-flawless-garnetalmandine": "中型切制铁铝榴石",
     "item-gem-cut-normal-garnetalmandine": "小型切制铁铝榴石",
-
 
     "item-gem-cut-exquisite-garnetandradite": "大型切制钙铁榴石",
     "item-gem-cut-flawless-garnetandradite": "中型切制钙铁榴石",
@@ -476,11 +470,9 @@
     "exp_tired": "你感到疲倦了，今天将无法再获得更多的经验值.",
     "game:tabname-canjewelry": "C＆N珠宝",
 
-    //simplenecklace
     "necklace-parts-with-gem-held-info": "绑带: {0}, 护身符: {1}, 宝石: {2}",
     "necklace-parts-without-gem-held-info": "绑带: {0}, 护身符: {1}",
 
-  //strap
   "item-canstrap-tinbronze": "锡铜绑带",
   "item-canstrap-bismuthtinbronze": "铋铜绑带",
   "item-canstrap-iron": "铁绑带",
@@ -500,7 +492,6 @@
   "block-canpan-blackbronze": "黑铜淘金盘",
   "block-canpan-bismuthbronze": "铋铜淘金盘",
   "block-canpan-tinbronze": "锡铜淘金盘",
-
 
   "item-grindlayeritem-rough": "粗研磨层",
   "item-grindlayeritem-medium": "中研磨层",

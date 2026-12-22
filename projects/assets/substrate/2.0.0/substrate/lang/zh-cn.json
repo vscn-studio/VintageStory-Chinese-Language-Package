@@ -98,7 +98,7 @@
   "block-sporepaperprinted-wavycap-*": "印好的孢子纸（暗蓝裸盖菇）",
 
   "block-handbooktitle-sporepaperprinted": "印好的孢子纸",
-  "block-handbooktext-sporepaperprinted": "将四个相同的蘑菇放在<a href=\"handbooksearch://制备好的孢子纸\">制备好的孢子纸</a>上，等待收集完成即可获得。",
+  "block-handbooktext-sporepaperprinted": "将四个相同的蘑菇放在<a href=\"handbooksearch://prepared spore paper\">制备好的孢子纸</a>上，等待收集完成即可获得。",
 
   "notice-moldy": "培养基已<font color=\"orange\">发霉</font>！敲掉以回收。",
   "notice-no-available-grow-spots": "<font color=\"orange\">生长空间不足，肥力在浪费！</font>",

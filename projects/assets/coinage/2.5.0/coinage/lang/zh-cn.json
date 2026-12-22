@@ -144,5 +144,5 @@
   "game:tabname-coinage": "铸币",
   "game:gamemechanicinfo-coinage": "钱币",
   "game:gamemechanicinfo-coinage-title": "钱币",
-  "game:gamemechanicinfo-coinage-text": "<strong>币坯</strong><br/>铸造钱币的第一步是制作<a href=\"handbook://item-coinage:punch-iron\">冲币器</a>。手持冲币器，点击<hk>rightmouse</hk>，开始设计钱币的形状。冲币器制作完成后，将它与金属板一同用于制作<a href=\"handbooksearch://planchet\">币坯</a>。<br/><br/><strong>铸币</strong><br/>手持<a href=\"handbook://item-coinage:trussell-iron\">铸币上模</a>，点击<hk>rightmouse</hk>，设计钱币图案。手持上模和锤子，将币坯与<a href=\"handbook://item-coinage:anvildie-iron\">铸币下模</a>放入<a href=\"handbooksearch://coining pile\">铸币台</a>，再对铸币台点击<hk>rightmouse</hk>即可铸币。<br/><br/>记得在旧上模损坏前，将图案复制到新的上模！把空白上模放在铸币台中，手持旧上模，用锤子将图案敲印进去。<br/>冲币器也可以与空白冲币器一起合成，以复制其形状。"
+  "game:gamemechanicinfo-coinage-text": "<strong>币坯</strong><br/>铸造钱币的第一步是制作<a href=\"handbook://item-coinage:punch-iron\">冲币器</a>。手持冲币器，点击<hk>rightmouse</hk>，开始设计钱币的形状。冲币器制作完成后，将它与金属板一同用于制作<a href=\"handbooksearch://planchet\">币坯</a>。<br/><br/><strong>铸币</strong><br/>手持<a href=\"handbook://item-coinage:trussell-iron\">铸币上模</a>，点击<hk>rightmouse</hk>，设计钱币图案。手持上模和锤子，将币坯与<a href=\"handbooksearch://coining pile\">铸币下模</a>放入<a href=\"handbook://item-coinage:anvildie-iron\">铸币台</a>，再对铸币台点击<hk>rightmouse</hk>即可铸币。<br/><br/>记得在旧上模损坏前，将图案复制到新的上模！把空白上模放在铸币台中，手持旧上模，用锤子将图案敲印进去。<br/>冲币器也可以与空白冲币器一起合成，以复制其形状。"
 }

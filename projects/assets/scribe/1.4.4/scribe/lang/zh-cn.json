@@ -426,7 +426,7 @@
   "handbook-scribeclockmakernotebook-craft-title": "制作钟表匠笔记本",
   "handbook-scribeclockmakernotebook-craft-text": "需要修补匠特性。默认情况下，只有钟表匠职业（该职业授予修补匠特性）的玩家才能制作它；如果配方无法为你完成，原因就在于此。服务器管理员可以通过运行 <strong>/worldconfig scribeClockmakerRequiresTrait false</strong> 然后重启世界或服务器，为所有人解除这一要求。<br><br>没有钟表匠职业？流浪的商品商人和寻宝猎人商人偶尔会出售 <a href=\"handbook://item-scribe:clockmakerschematic\">钟表匠笔记本图纸</a>。",
   "handbook-clockmakerschematic-about-title": "钟表匠笔记本图纸",
-  "handbook-clockmakerschematic-about-text": "一份商人的蓝图，用于将 <a href=\"handbook://item-scribe:scribenotebook\">笔记本</a>与其他原料一起制作成 <a href=\"handbook://item-scribe:scribeclockmakernotebook\">钟表匠笔记本</a><br>——无需钟表匠角色职业或修补匠特性。该图纸是可重复使用的蓝图：制作时不会被消耗。它偶尔由流浪的商品商人和寻宝猎人商人出售。",
+  "handbook-clockmakerschematic-about-text": "一份商人的蓝图，用于将 <a href=\"handbook://item-scribe:scribeclockmakernotebook\">笔记本</a>与其他原料一起制作成 <a href=\"handbook://item-scribe:scribenotebook\">钟表匠笔记本</a><br>——无需钟表匠角色职业或修补匠特性。该图纸是可重复使用的蓝图：制作时不会被消耗。它偶尔由流浪的商品商人和寻宝猎人商人出售。",
   "scribe-gui-nav-timer": "计时器",
   "scribe-gui-timer-empty": "未设置计时器。",
   "scribe-gui-inventory-empty": "此存储用于存放 Scribe 物品——笔记本、泥板，以及拾取的讲台或缮写室。",
