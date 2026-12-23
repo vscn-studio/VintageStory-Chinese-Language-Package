@@ -241,6 +241,17 @@ public sealed class GitHubUpdaterTests
         Assert.Equal("26.11.10", installed.Version.ToString());
     }
 
+    [Fact]
+    public void AcceptsLanguagePackAttributionFiles()
+    {
+        using var mods = new ModsDirectory();
+        var path = Path.Combine(GamePaths.DataPathMods, "language-pack.zip");
+        File.WriteAllBytes(path, MakePack("26.11.10", ManagedMod.LanguagePack, includePackageDocuments: true));
+
+        Assert.True(PackageVersion.TryParse("26.11.10", out var version));
+        PackageInstaller.ValidatePackageZip(path, ManagedMod.LanguagePack, version!);
+    }
+
     private static HttpResponseMessage Bytes(byte[] data) => new(HttpStatusCode.OK) { Content = new ByteArrayContent(data) };
 
     [Theory]
@@ -284,7 +295,8 @@ public sealed class GitHubUpdaterTests
         Assert.False(File.Exists(old));
     }
 
-    private static byte[] MakePack(string version, ManagedMod? target = null, byte assemblyByte = 1)
+    private static byte[] MakePack(string version, ManagedMod? target = null, byte assemblyByte = 1,
+        bool includePackageDocuments = false)
     {
         target ??= ManagedMod.LanguagePack;
         using var stream = new MemoryStream();
@@ -292,8 +304,15 @@ public sealed class GitHubUpdaterTests
         {
             zip.CreateEntry("modicon.png");
             using (var executable = zip.CreateEntry(target.AssemblyName + ".dll").Open()) executable.WriteByte(assemblyByte);
-            using var info = zip.CreateEntry("modinfo.json").Open();
-            JsonSerializer.Serialize(info, new { type = "code", modid = target.Id, version });
+            using (var info = zip.CreateEntry("modinfo.json").Open())
+            {
+                JsonSerializer.Serialize(info, new { type = "code", modid = target.Id, version });
+            }
+            if (includePackageDocuments)
+            {
+                zip.CreateEntry("LICENSE");
+                zip.CreateEntry("CONTRIBUTORS.txt");
+            }
         }
         return stream.ToArray();
     }

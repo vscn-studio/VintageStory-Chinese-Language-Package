@@ -39,7 +39,7 @@ internal static class PackageInstaller
         {
             var name = entry.FullName;
             var extension = Path.GetExtension(name);
-            var allowed = name is "modinfo.json" or "modicon.png" or "README.md" ||
+            var allowed = name is "modinfo.json" or "modicon.png" or "README.md" or "LICENSE" or "CONTRIBUTORS.txt" ||
                 name == target.AssemblyName + ".dll" || name == target.AssemblyName + ".pdb" ||
                 name == target.AssemblyName + ".deps.json" ||
                 (name.StartsWith("assets/", StringComparison.Ordinal) &&
