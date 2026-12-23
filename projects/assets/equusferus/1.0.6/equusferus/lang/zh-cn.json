@@ -86,5 +86,7 @@
   "creature-equusdestrier:*-selectionbox-RearAP": "<br><font color='cornflowerblue'>• 铺盖/鞍囊槽位 •</font>",
   "creature-equusdestrier:*-selectionbox-RearSideAP": "<br><font color='cornflowerblue'>• 侧袋槽位 •</font>",
   "creature-equusdestrier:*-selectionbox-HoofAP": "<br><font color='cornflowerblue'>• 马蹄铁槽位 •</font>",
-  "creature-equusdestrier:*-selectionbox-RidingAP": "<br><font color='cornflowerblue'>• 骑手槽位 •</font>"
+  "creature-equusdestrier:*-selectionbox-RidingAP": "<br><font color='cornflowerblue'>• 骑手槽位 •</font>",
+  "creature-equusferus:*-selectionbox-BlanketAP": "<br><font color='cornflowerblue'>• 鞍毯槽位 •</font>",
+  "creature-equusferus:horse-adult-male-ferus-selectionbox-BlanketAP": "<br><font color='cornflowerblue'>• 鞍毯槽位 •</font>"
 }
