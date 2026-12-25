@@ -1,0 +1,11 @@
+{
+  "_comment": "IW registers 4 abilities into the xSkills `forestry` skill. Base xLib/xSkills GUI reads Ability.DisplayName (which IW sets from immersivewoodworking:ability-*), but the xSkills Gilded GUI resolves ability labels via the xskills-domain key `xskills:ability-<name>` instead. VS merges lang files per DOMAIN across mods, so shipping these xskills-domain keys from IW makes the Gilded GUI show real names/descriptions for IW's abilities instead of raw keys. Kept identical to the immersivewoodworking-domain copies; {0}/{1}/{2} = ability values (start/perLevel/cap), formatted by xLib.",
+  "ability-sawyer": "锯木工",
+  "abilitydesc-sawyer": "锯切原木产出的木板和支撑梁增加{0}%，林业技能每提升一级再增加{1}%。上限为{2}%。",
+  "ability-carefulsawyer": "谨慎锯木工",
+  "abilitydesc-carefulsawyer": "锯切或剥皮原木时，有{0}%的几率不消耗锯或剥皮工具的耐久，林业技能每提升一级再增加{1}%。几率上限为{2}%。",
+  "ability-splitter": "劈柴工",
+  "abilitydesc-splitter": "劈砍原木产出的木柴增加{0}%，林业技能每提升一级再增加{1}%。上限为{2}%。",
+  "ability-swifthands": "快手",
+  "abilitydesc-swifthands": "在锯木架上的纵向锯切和用斧劈砍的速度提升{0}%，林业技能每提升一级再增加{1}%，上限为{2}%。"
+}
