@@ -1,0 +1,10 @@
+{
+  "block-widerails_xcrossing-*": "铁路交叉渡线",
+  "block-widerails_ncrossing-*": "铁路单渡线",
+  "block-widerails_pcrossing-*": "铁路平面交叉",
+  "block-widerails_pcrossing_compact-*": "铁路平面交叉（紧凑型）",
+  "block-widerails_split-*": "铁路分岔",
+  "block-widerails_dsplit-*": "铁路双分岔",
+  "block-widerails_tsplit-*": "铁路三分岔",
+  "block-widerails_tcrossing-*": "铁路 Y 形分岔"
+}

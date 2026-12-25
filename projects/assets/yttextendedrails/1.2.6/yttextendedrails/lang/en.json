@@ -1,0 +1,10 @@
+{
+  "block-widerails_xcrossing-*": "Double Crossover",
+  "block-widerails_ncrossing-*": "Single Crossover",
+  "block-widerails_pcrossing-*": "Flat Crossing",
+  "block-widerails_pcrossing_compact-*": "Flat Crossing (Compact)",
+  "block-widerails_split-*": "Split Track",
+  "block-widerails_dsplit-*": "Double Split",
+  "block-widerails_tsplit-*": "Triple Split",
+  "block-widerails_tcrossing-*": "Wye Split"
+}
