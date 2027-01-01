@@ -2,6 +2,8 @@
 
 模组翻译资源按模组名、目标模组版本和真实 `modid` 组织；游戏本体翻译按游戏版本独立保存。最终由本地打包器生成一个可直接放入 Vintage Story `Mods` 目录的聚合包 zip。
 
+初次贡献或使用 AI 辅助翻译时，请先看[汉化与校对](#汉化与校对)和[提交前检查](#提交前检查)。仓库给 AI 编辑器的指令见 [AGENTS.md](AGENTS.md)。
+
 ## 仓库结构
 
 ```text
@@ -190,6 +192,103 @@ projects/translation-terminology/*/temporal-lore-and-story.json
 其中 `*` 会匹配当前的 `zh-cn` 目录。新增其他语言时，应放在同一层级，例如 `projects/translation-terminology/en/blocks.json` 或 Weblate 采用的对应语言代码目录。
 
 Weblate 接入时建议将这些文件分别作为 JSON 组件导入，并在组件设置中启用 `Use as a glossary`。不要把 `projects/translation-terminology/*/*.json` 当作单个术语组件的文件掩码使用，因为这些文件名表示分类，不表示语言代码。
+
+## 汉化与校对
+
+### 给 AI 准备上下文
+
+1. 写明游戏版本、模组版本、真实 `modid`、需要处理的目录及依赖。用同版本原包的 `modinfo.json`、`assets/<域>/lang/` 和仓库已有译文核对。模组可以拆分多个语言文件，也可能在 `game:` 或其他模组的域下提供兼容条目。
+2. 先对照新旧原文找出新增、改义、移除的键，再把对应中文、相邻条目、物品名和手册一起交给 AI。保留已经校正的配方、链接、角色语气和译者署名。合并多份原文前先查重，遇到同键异义时查实际加载来源。
+3. 按玩法分批校对。把同一道工序的材料、半成品、成品、操作提示和任务台词放在一起读。比照目标版本本体、[术语表](projects/translation-terminology/zh-cn)及依赖模组，逐处确认一词多义的情况。
+4. 英文文件不全时，查同版本原包、其他语言、配方、配置和调用位置。历史中文独有键可能来自兼容补丁或代码。仍缺依据时保留原译，在 PR 中列出键名和疑问，避免按猜测补写或删除。
+
+可以把以下内容连同目标文件发给 AI，先填好方括号中的信息。
+
+```text
+请阅读 AGENTS.md 和 CONTRIBUTING.md。目标为 [游戏版本]、[模组名及版本]，只处理 [目录或键名]。
+同版本原包在 [路径]，相关依赖为 [模组及版本]。按键对照新增和变更内容，沿用已有正确译文。
+先查游戏中的物品名与实际操作，再翻译玩家可见文本。逐项核实配方、任务、数值、单位、按键和链接。
+核对键名、重复键、占位符及其参数含义、富文本和最终打包内容。保留原署名，本次贡献者为 [姓名与主页]。
+提交前列出偏离英文原文的依据、实际运行的检查和仍需确认的条目。
+```
+
+### 验证玩家实际看到的文本
+
+- **操作和配方**。顺着“拿什么、对准什么、按什么、持续多久、得到什么”走一遍。核实主副手、按住和单击、普通操作和潜行操作。按任务触发条件查交付物，按配方查自己制作的材料。合成栏里同一个字母出现多次，要将格数乘以每格数量。分阶段建造还要说明是否含主方块和外围结构。
+- **数值和状态**。区分升、份、件、堆、游戏小时和现实时间，核对温度的正负号、区间端点、倍率及默认配置。译文与英文说明冲突时，记录同版本配置路径、配方名或调用位置，让审阅者能复查。整合包覆盖了默认值时，注明适用范围。
+- **占位符**。逐键比较原文与译文中每种占位符的完整写法和出现次数。保留 `{0}`、`{1:0.#}`、`{0:F0}`、`{global.quest-seafarer-drake-tradeship-boards-progress}` 等标记。语序调整后，用一组能区分各参数的值试填，例如水、每秒 2 升、80°C。若文案出现“压力 80°C”，应回查传参。
+- **富文本和换行**。保留标签嵌套、属性、颜色、`<hk>` 内的按键标识和 `<icon>` 资源名。JSON 文件中的 `\n` 解析为换行，`\\n` 会显示反斜杠和字母 n。按原文段落和界面用途处理 `<br>`，检查截断、句中断行、零宽字符及 `[[术语0]]` 等临时标记。
+- **手册链接**。`handbook://` 指向具体页面，核对域、物品或方块类型、变体及实际收录的页面。保留有效直链。`handbooksearch://` 使用能搜到目标的中文名称。核对链接文字和目标是否对应，尤其是同一句里有多个链接时。若原链接失效，先查注册变体，再选择有效直链或可验证的检索词，并在 PR 中说明。
+- **中文表达**。物品名保留材质、颜色、加工阶段和品质，组合名称要读完整，避免“鸡蛋蛋黄”“塞塞子的”。特质名和效果分别处理，例如“礼貌”是特质名，提示写“‘礼貌’特质的惩罚已解除”。角色对白可保留原有幽默，参考 [趣味文案修订](https://github.com/vscn-studio/VintageStory-Chinese-Language-Package/commit/3eeec867d21951d6a50dd6d08d9217bd34fde331)与[角色口吻修订](https://github.com/vscn-studio/VintageStory-Chinese-Language-Package/commit/5d8ea982ccd1461395bf03e066da61cb79f42a05)。
+
+### 15 个 PR 中的校对实例
+
+下表取自 #22～#26、#28～#37 的提交与后续校订。示例用量和操作对应当时的模组版本，升级时重新核对。
+
+| PR | 校对场景 | 可复查的例子 |
+| --- | --- | --- |
+| #22、#28 | 材质与成套变体 | Bricklayers 的 `opaque-white` 要同时表达“不透明”和“白色”。Rustbound Magic 的手环、项链、阶级和效果应与手册链接指向的装备逐项相符。 |
+| #23、#25 | 手册导航 | 检查熊船首像、纸包弹等带属性的物品能否打开。FoodShelves 已有效的直链应保留，避免整批改成搜索。 |
+| #24、#26 | 版本和署名 | 新版本单独建档。以实际入包的资源目录为准，逐行保留原作者与主页，追加本次贡献者，检查同名纯文本和链接是否重复。 |
+| #29、#30 | 配方动作 | 永续炖羹要写清从碗倒回锅中的方向与限制。厨艺火炮 dev.36 分离蛋清用 Shift，可查 `BehaviorEggCrack.cs`。 |
+| #31～#33 | 跨模组烹饪 | 区分一锅的投入和每份的用量。食品扩展核心 dev.20 的橡子咖啡每份橡子粉配 0.5 升水。分别核对餐食模块的份数、核心的树液和厨师秘籍的树脂采集条件。 |
+| #34 | 任务与制作 | Seafarer 0.5.15 的 `config/quests/drake-tricks.json` 要求交普通亚麻布 20 块、生脂肪块 6 块。自行制作按 `recipes/barrel/oiled-canvas.json` 每 4 块布配 1 升油，密封 24 小时。 |
+| #35 | 参数与建造成本 | PPEX 0.6.4 的 `pipe-info-flow` 第三个参数是温度，压力另行显示。按 `blocktypes/engine/` 下的 `stages` 累加，瓦特和康沃尔引擎放置主方块后分别需要 4 和 46 块金属板。 |
+| #36、#37 | 批量替换与发布 | `raspberry` 对齐“树莓”，食物 `pie` 用“馅饼”。核对“斯佩耳特”在谷物、酒类、模组、术语表及 ZIP 中的写法，检查实际选中的本体版本。 |
+
+## 提交前检查
+
+1. 以 UTF-8 严格解析中文 JSON，检查根对象、重复键、空译文和漏译。比较同版本源文件与译文的键集合，保留大小写、通配符、域前缀和原有拼写。重复键要在转成字典之前检查。检查差异时区分新增、删除和只改译文的键。
+2. 逐条检查本次修改的占位符、链接、富文本、数字和单位。抽查最容易混淆的变体，实际代入名称和数值，读一遍完整提示。可以先在目标目录检索疑点，再逐条判断。
+
+   ```powershell
+   rg -n -F -e '[[术语' -e '\\n' projects/assets/seafarer/0.5.15/seafarer/lang/zh-cn.json
+   git diff --check HEAD
+   git diff --stat HEAD
+   ```
+
+3. 按下文的[环境要求](#环境要求)运行[测试](#运行测试)并[实际打包](#本地打包)。在 ZIP 的 `assets/vscnlangpack/config/package-record.json` 中按 `path` 核对版本和贡献者，再打开相应的 `zh-cn.json` 核对关键译文。更新本体目标版本时，同时核对本地 `gameTranslation.targetVersion` 和发布工作流的 `game_version`。
+4. PR 描述列出目标版本、改动范围、偏离原文的原因与依据、验证结果及待确认项。区分脚本检查、打包和游戏内实测。涉及交互时，写出复现步骤及预期显示，便于他人复测。
+
+<details>
+<summary>用 Python 3 检查重复键、缺失条目、占位符和热键</summary>
+
+从仓库根目录运行下列示例，把 `folder` 换成待查的语言目录。适用于成对的、值为字符串的标准 JSON 文件。若上游文件含注释、跨行字符串或按主题拆分，请先按游戏读取方式在临时目录整理对照数据，保留原包文件。输出的差异需要结合模组上下文复核。
+
+```python
+from collections import Counter
+from pathlib import Path
+import json
+import re
+
+def unique(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"重复键 {key}")
+        result[key] = value
+    return result
+
+def load(name):
+    data = json.loads((folder / name).read_text(encoding="utf-8-sig"), object_pairs_hook=unique)
+    if not isinstance(data, dict):
+        raise ValueError(f"{name} 的根节点必须是对象")
+    return data
+
+folder = Path("projects/assets/ppex/0.6.4/ppex/lang")
+source = load("en.json")
+translated = load("zh-cn.json")
+print("中文缺少", sorted(source.keys() - translated.keys()))
+print("中文独有", sorted(translated.keys() - source.keys()))
+pattern = re.compile(r"\{[^{}\n]+\}|<hk>[^<]+</hk>")
+for key in sorted(source.keys() & translated.keys()):
+    before = Counter(pattern.findall(source[key]))
+    after = Counter(pattern.findall(translated[key]))
+    if before != after:
+        print(key, "缺少", before - after, "多出", after - before)
+```
+
+</details>
 
 ## 环境要求
 
