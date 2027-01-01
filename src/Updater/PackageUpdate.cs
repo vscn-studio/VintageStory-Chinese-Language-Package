@@ -27,6 +27,17 @@ internal static class PackageUpdate
     {
         var target = release.Mod;
         var server = mode != UpdateMode.Client;
+        if (!server)
+        {
+            // VS adds ModsByServer/<host> only for this connection. A cached ZIP cannot
+            // serve as the installed copy when the player joins another server or world.
+            searchPaths = searchPaths.Where(path => !IsServerCache(path)).ToArray();
+            if (loadedPath is not null && IsServerCache(loadedPath))
+            {
+                loadedPath = null;
+                loadedVersion = null;
+            }
+        }
         var activation = mode switch
         {
             UpdateMode.ServerStartup => "本次启动将加载该版本。",
@@ -91,6 +102,12 @@ internal static class PackageUpdate
             if (!staged) pending.Dispose();
         }
         return $"{target.Name} {release.Version} 已安装，{activation}";
+    }
+
+    private static bool IsServerCache(string path)
+    {
+        var relative = Path.GetRelativePath(GamePaths.DataPathServerMods, path);
+        return !Path.IsPathRooted(relative) && relative != ".." && !relative.StartsWith(".." + Path.DirectorySeparatorChar, StringComparison.Ordinal);
     }
 
     private static string ServerModsDirectory(IEnumerable<string> searchPaths)

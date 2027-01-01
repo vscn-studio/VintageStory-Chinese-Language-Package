@@ -68,8 +68,23 @@ internal sealed class StartupPackages : IDisposable
     internal static void MarkSinglePlayerChecked() => AppContext.SetData(SinglePlayerKey,
         (Action<ICoreClientAPI>)(api => api.ObjectCache[UpdaterConstants.ServerStartupSwitch] = new ConcurrentQueue<string>()));
 
-    internal static void FinishSinglePlayer(ICoreClientAPI api)
+    internal static void PrepareClient(ICoreClientAPI api)
     {
+        // VS reads language files in origin order, with the last value winning. Move the
+        // enabled pack behind the content mods, before VS appends the player's themes.
+        if (!api.ObjectCache.ContainsKey(ClientOriginKey) && api.ModLoader is ModLoader loader &&
+            loader.GetMod(ManagedMod.LanguagePack.Id) is { } pack)
+        {
+            var archives = loader.GetContentArchives();
+            if (archives.TryGetValue(pack.FileName, out var origin))
+            {
+                archives.Remove(pack.FileName);
+                archives.Add(pack.FileName, origin);
+                api.ObjectCache[ClientOriginKey] = origin;
+            }
+        }
+
+        if (!api.IsSinglePlayer) return;
         if (AppContext.GetData(SinglePlayerKey) is not Action<ICoreClientAPI> install) return;
         AppContext.SetData(SinglePlayerKey, null);
         foreach (var target in ServerUpdates.Targets)

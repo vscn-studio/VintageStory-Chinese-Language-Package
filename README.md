@@ -25,8 +25,8 @@
 
 1. 从官方模组库或 GitHub Releases 下载汉化包 ZIP。
 2. 将下载的 ZIP 放入 Vintage Story 的 `Mods` 目录。
-3. 启动游戏后，语言包会以 `vscnlangpack` 这个模组 ID 被识别，并覆盖你已安装且受支持模组的对应简体中文语言文件。
-4. 客户端会从 GitHub Releases 补装缺少的配套模组，看到安装提示后重启游戏。
+3. 启动游戏，选择简体中文，确认模组列表中已启用 `vscnlangpack`，再进入世界查看译文。客户端会在普通模组之后、主题包之前读取汉化包。
+4. 客户端会从 GitHub Releases 补装缺少的配套模组。自动补装或更新汉化包后，当前世界会刷新译文。重启游戏后加载新版代码。
 
 汉化包内置 [Crawl&Dive 0.2.5、Progressive Bleeding 1.7.1、Modular Beds 0.7.0、AstraTerra 0.16.1 和 Vintage Fireworks 0.26.3 的客户端适配](src/ModpackLocalizationBridge/README.md)，可翻译匍匐与飞扑警告、快捷键名称、出血模组的设置界面、随材质和寝具变化的床名与提示、天文仪器读数、星图和观测日志，以及烟花发色材料提示、口径和烟花秀消息。无需另装独立适配补丁或修改服务器。
 

@@ -478,6 +478,68 @@ public sealed class GitHubUpdaterTests
     }
 
     [Fact]
+    public async Task PackageWithoutTranslationsCannotDisplaceWorkingCopy()
+    {
+        using var mods = new ModsDirectory();
+        var target = ManagedMod.LanguagePack;
+        var root = GamePaths.DataPathMods;
+        var path = Path.Combine(root, "working.zip");
+        var original = MakePack("1.0.0");
+        File.WriteAllBytes(path, original);
+        var release = ReleaseFor(target);
+        var empty = MakePack(release.Version.ToString(), includeTranslations: false);
+        using var client = new GitHubReleaseClient(TimeSpan.FromSeconds(5), Direct, new Handler(_ => Bytes(empty)));
+
+        await Assert.ThrowsAsync<InvalidDataException>(() => PackageUpdate.ApplyAsync(client, release, Direct, [root],
+            path, InstalledPackage.TryRead(path, target)!.Version, Assert.Fail, default));
+
+        Assert.Equal(original, File.ReadAllBytes(path));
+        Assert.Single(Directory.GetFiles(root));
+    }
+
+    [Fact]
+    public async Task RepeatedSearchPathCannotDeleteTheOnlyInstalledCopy()
+    {
+        using var mods = new ModsDirectory();
+        var root = GamePaths.DataPathMods;
+        var path = Path.Combine(root, "pack.zip");
+        var target = ManagedMod.LanguagePack;
+        var release = ReleaseFor(target);
+        File.WriteAllBytes(path, MakePack(release.Version.ToString()));
+        using var client = new GitHubReleaseClient(TimeSpan.FromSeconds(5), Direct, new Handler(_ => throw new Exception("Unexpected download")));
+
+        await PackageUpdate.ApplyAsync(client, release, Direct, [root, Path.Combine(root, ".")],
+            path, release.Version, Assert.Fail, default);
+
+        Assert.True(File.Exists(path));
+        Assert.Single(InstalledPackage.Find(target, [root, Path.Combine(root, ".")]));
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task ServerDownloadCannotReplaceOrRemovePermanentClientPackage(bool loadedFromServer)
+    {
+        using var mods = new ModsDirectory();
+        var root = GamePaths.DataPathMods;
+        var server = Directory.CreateDirectory(Path.Combine(GamePaths.DataPathServerMods, "example-42420")).FullName;
+        var cached = Path.Combine(server, "server.zip");
+        var local = Path.Combine(root, "local.zip");
+        var target = ManagedMod.LanguagePack;
+        var release = ReleaseFor(target);
+        File.WriteAllBytes(cached, MakePack("26.11.11"));
+        File.WriteAllBytes(local, MakePack("1.0.0"));
+        var loaded = loadedFromServer ? cached : local;
+        using var client = new GitHubReleaseClient(TimeSpan.FromSeconds(5), Direct, new Handler(_ => Bytes(MakePack(release.Version.ToString()))));
+
+        await PackageUpdate.ApplyAsync(client, release, Direct, [root, server],
+            loaded, InstalledPackage.TryRead(loaded, target)!.Version, Assert.Fail, default);
+
+        Assert.Equal("26.11.11", InstalledPackage.TryRead(cached, target)?.Version.ToString());
+        Assert.Equal(release.Version.ToString(), Assert.Single(InstalledPackage.Find(target, [root])).Version.ToString());
+    }
+
+    [Fact]
     public async Task KeepsPendingNewerVersionAndRemovesLoadedOlderZipWithoutDownloading()
     {
         using var mods = new ModsDirectory();
@@ -496,7 +558,7 @@ public sealed class GitHubUpdaterTests
     }
 
     private static byte[] MakePack(string version, ManagedMod? target = null, byte assemblyByte = 1,
-        bool includePackageDocuments = false, string side = "universal")
+        bool includePackageDocuments = false, string side = "universal", bool includeTranslations = true)
     {
         target ??= ManagedMod.LanguagePack;
         using var stream = new MemoryStream();
@@ -507,6 +569,11 @@ public sealed class GitHubUpdaterTests
             using (var info = zip.CreateEntry("modinfo.json").Open())
             {
                 JsonSerializer.Serialize(info, new { type = "code", modid = target.Id, version, side });
+            }
+            if (target == ManagedMod.LanguagePack && includeTranslations)
+            {
+                using var lang = zip.CreateEntry("assets/example/lang/zh-cn.json").Open();
+                JsonSerializer.Serialize(lang, new { example = "示例" });
             }
             if (includePackageDocuments)
             {

@@ -16,9 +16,9 @@ public abstract class CompanionUpdateModSystem : ModSystem
 
     public override void StartPre(ICoreAPI api)
     {
-        if (api is ICoreClientAPI { IsSinglePlayer: true } client)
+        if (api is ICoreClientAPI client)
         {
-            StartupPackages.FinishSinglePlayer(client);
+            StartupPackages.PrepareClient(client);
             return;
         }
         if (api is not ICoreServerAPI server) return;

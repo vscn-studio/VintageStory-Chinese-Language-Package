@@ -24,7 +24,8 @@ public sealed partial class ModpackLocalization : ModSystem
     }
 
     private static readonly Dictionary<string, Translations> Catalog = ReadCatalog();
-    private static readonly Dictionary<string, Translations> Active = new(StringComparer.OrdinalIgnoreCase);
+    private static volatile Dictionary<string, Translations> Active = new(StringComparer.OrdinalIgnoreCase);
+    private static readonly object LoadGate = new();
     private static readonly Dictionary<string, string> TargetMods = Catalog
         .SelectMany(mod => mod.Value.Methods.Keys.Select(type => (type, mod.Key)))
         .ToDictionary(pair => pair.type, pair => pair.Key);
@@ -41,31 +42,51 @@ public sealed partial class ModpackLocalization : ModSystem
 
     public override void StartPre(ICoreAPI api)
     {
+        // GameVersion.ShortGameVersion is a compile-time constant, including in the release
+        // build made against 1.22.3. Use the loaded game's version just like the other mods.
+        var active = new Dictionary<string, Translations>(StringComparer.OrdinalIgnoreCase);
         foreach (var (id, entry) in Catalog)
         {
-            var version = id == "game" ? GameVersion.ShortGameVersion : api.ModLoader.GetMod(id)?.Info?.Version;
-            if (version == entry.Version) Active[id] = entry;
+            if (api.ModLoader.GetMod(id)?.Info?.Version == entry.Version) active[id] = entry;
         }
-        if (Active.Count == 0) return;
+        if (active.Count == 0) return;
+        Active = active;
 
         harmony = new Harmony("vscnlangpack.modpack");
-        if (Active.Values.Any(entry => entry.Keys.Count + entry.Overrides.Count > 0))
+        if (active.GetValueOrDefault("game")?.Version == "1.22.8")
+        {
+            TryInstall("handbook detail scroll", () =>
+            {
+                var handbook = AccessTools.TypeByName("Vintagestory.GameContent.GuiDialogHandbook");
+                if (handbook == null) return;
+                harmony.Patch(AccessTools.DeclaredMethod(handbook, "OnNewScrollbarvalueDetailPage", [typeof(float)]),
+                    prefix: new HarmonyMethod(typeof(ModpackLocalization), nameof(HasHandbookHistory)));
+            });
+        }
+        if (active.Values.Any(entry => entry.Keys.Count + entry.Overrides.Count > 0))
         {
             foreach (string name in new[] { "Load", "PreLoad", "PreLoadModWorldConfig" })
             {
                 TryInstall(name, () => harmony.Patch(AccessTools.DeclaredMethod(typeof(TranslationService), name),
-                    postfix: new HarmonyMethod(typeof(ModpackLocalization), nameof(AfterLoad))));
+                    prefix: new HarmonyMethod(typeof(ModpackLocalization), nameof(BeforeLoad)),
+                    postfix: new HarmonyMethod(typeof(ModpackLocalization), nameof(AfterLoad)),
+                    finalizer: new HarmonyMethod(typeof(ModpackLocalization), nameof(EndLoad))));
             }
             if (Lang.AvailableLanguages.TryGetValue("zh-cn", out var service) && service is TranslationService chinese)
-                TryInstall("zh-cn", () => ApplyKeys(chinese));
+            {
+                TryInstall("zh-cn", () =>
+                {
+                    lock (LoadGate) ApplyKeys(chinese);
+                });
+            }
         }
-        if (Active.ContainsKey("commercially") || Active.ContainsKey("yangtransport"))
+        if (active.ContainsKey("commercially") || active.ContainsKey("yangtransport"))
         {
             TryInstall("chat", () => harmony.Patch(
                 AccessTools.Method("Vintagestory.Client.NoObf.HudDialogChat:OnNewServerToClientChatLine"),
                 prefix: new HarmonyMethod(typeof(ModpackLocalization), nameof(TranslateNotice))));
         }
-        foreach (var (id, entry) in Active)
+        foreach (var (id, entry) in active)
         {
             if (entry.Methods.Count == 0 && id != "integratedmodmanager") continue;
             if (api.ModLoader.GetMod(id) is not { } mod) continue;
@@ -73,7 +94,7 @@ public sealed partial class ModpackLocalization : ModSystem
             Type FindType(string name) => assemblies.Select(a => a.GetType(name)).FirstOrDefault(t => t != null)
                 ?? throw new TypeLoadException(name);
 
-            if (id == "integratedmodmanager" && Active.Values.Any(mod => mod.Settings.Count > 0))
+            if (id == "integratedmodmanager" && active.Values.Any(mod => mod.Settings.Count > 0))
                 TryInstall(id, () => PatchSettings(harmony, FindType("IntegratedModManager.Config.ImmLocalization")));
             foreach (var (typeName, methods) in entry.Methods)
             {
@@ -92,11 +113,19 @@ public sealed partial class ModpackLocalization : ModSystem
     public override void Dispose()
     {
         if (harmony == null) return;
+        lock (LoadGate)
+        {
+            Active = new(StringComparer.OrdinalIgnoreCase);
+            RestoreKeys();
+        }
         harmony.UnpatchAll(harmony.Id);
         harmony = null;
-        RestoreKeys();
-        Active.Clear();
     }
+
+    // Going back clears the stack immediately. Until the next render the old detail
+    // composer can still receive wheel events and would call Peek() on the empty stack.
+    private static bool HasHandbookHistory(System.Collections.ICollection ___browseHistory) =>
+        ___browseHistory.Count > 0;
 
     // These server-side calls send the literal missing key to the client's chat window.
     private static void TranslateNotice(int groupId, ref string message, EnumChatType chattype)
@@ -133,47 +162,81 @@ public sealed partial class ModpackLocalization : ModSystem
     private static readonly FieldInfo? Buckets = AccessTools.DeclaredField(typeof(TranslationService), "buckets");
     private static readonly MethodInfo? SelectBucket = AccessTools.DeclaredMethod(typeof(TranslationService), "getBucketForKey");
     private static readonly FieldInfo Entries = AccessTools.DeclaredField(SelectBucket?.ReturnType ?? typeof(TranslationService), "entryCache");
-    // Reloads replace the caches, and multiple services can coexist. Track edits per cache
-    // without keeping a discarded language dictionary alive until the world closes.
-    private sealed record Change(string? Previous, string Translation);
-    private static readonly ConditionalWeakTable<IDictionary<string, string>, Dictionary<string, Change>> Changes = new();
+    private sealed record Change(string Key, string? Previous, string Translation);
+    private sealed record EditedCache(Dictionary<string, string> Entries, Dictionary<string, Change> Edits);
+    private static readonly ConditionalWeakTable<object, EditedCache> Changes = new();
 
-    private static void AfterLoad(TranslationService __instance, bool lazyLoad)
+    // After Invalidate(), a lookup can start another load during the asset reload. Cover
+    // the game's own cache replacement and world-config merge as well as our postfix.
+    private static void BeforeLoad(TranslationService __instance, ref bool __state)
     {
-        if (!lazyLoad && __instance.LanguageCode == "zh-cn") ApplyKeys(__instance);
+        if (__instance.LanguageCode == "zh-cn") Monitor.Enter(LoadGate, ref __state);
+    }
+
+    private static void AfterLoad(TranslationService __instance, bool lazyLoad, bool __state)
+    {
+        if (__state && !lazyLoad) ApplyKeys(__instance);
+    }
+
+    private static void EndLoad(bool __state)
+    {
+        if (__state) Monitor.Exit(LoadGate);
+    }
+
+    private static IEnumerable<Change> ActiveChanges()
+    {
+        foreach (var mod in Active.Values)
+        {
+            foreach (var (key, value) in mod.Keys) yield return new Change(key, null, value);
+            foreach (var (key, replacement) in mod.Overrides)
+                yield return new Change(key, replacement.Original, replacement.Translation);
+        }
     }
 
     private static void ApplyKeys(TranslationService service)
     {
         object? buckets = Buckets?.GetValue(service);
         if (Entries == null || (SelectBucket != null && buckets == null)) return;
-        foreach (var mod in Active.Values)
+        // Lookups don't take LoadGate. Publish each modified dictionary only once it is
+        // complete, so readers of the previous snapshot can safely finish their lookups.
+        object Owner(Change change) => SelectBucket?.Invoke(service, [buckets, change.Key]) ?? service;
+        foreach (var group in ActiveChanges().GroupBy(Owner))
         {
-            foreach (var (key, value) in mod.Keys) Set(key, null, value);
-            foreach (var (key, replacement) in mod.Overrides) Set(key, replacement.Original, replacement.Translation);
-        }
-
-        void Set(string key, string? expected, string value)
-        {
-            object? bucket = SelectBucket?.Invoke(service, [buckets, key]) ?? service;
-            if (Entries.GetValue(bucket) is not IDictionary<string, string> entries) return;
-            entries.TryGetValue(key, out string? previous);
-            if (previous != expected) return;
-            Changes.GetOrCreateValue(entries)[key] = new Change(previous, value);
-            entries[key] = value;
+            if (Entries.GetValue(group.Key) is not Dictionary<string, string> entries) continue;
+            if (Changes.TryGetValue(group.Key, out var previous) && previous.Entries != entries)
+            {
+                Changes.Remove(group.Key);
+                previous = null;
+            }
+            var edits = previous?.Edits ?? new Dictionary<string, Change>();
+            Dictionary<string, string>? updated = null;
+            foreach (var change in group)
+            {
+                if ((updated ?? entries).GetValueOrDefault(change.Key) != change.Previous) continue;
+                updated ??= new(entries, entries.Comparer);
+                updated[change.Key] = change.Translation;
+                edits[change.Key] = change;
+            }
+            if (updated == null) continue;
+            Entries.SetValue(group.Key, updated);
+            Changes.AddOrUpdate(group.Key, new EditedCache(updated, edits));
         }
     }
 
     private static void RestoreKeys()
     {
-        foreach (var (entries, changes) in Changes)
+        foreach (var (owner, cache) in Changes)
         {
-            foreach (var (key, change) in changes)
+            // A full reload can replace the cache with native translations of the same text.
+            if (Entries.GetValue(owner) != cache.Entries) continue;
+            var restored = new Dictionary<string, string>(cache.Entries, cache.Entries.Comparer);
+            foreach (var (key, change) in cache.Edits)
             {
-                if (!entries.TryGetValue(key, out var current) || current != change.Translation) continue;
-                if (change.Previous == null) entries.Remove(key);
-                else entries[key] = change.Previous;
+                if (restored.GetValueOrDefault(key) != change.Translation) continue;
+                if (change.Previous == null) restored.Remove(key);
+                else restored[key] = change.Previous;
             }
+            Entries.SetValue(owner, restored);
         }
         Changes.Clear();
     }

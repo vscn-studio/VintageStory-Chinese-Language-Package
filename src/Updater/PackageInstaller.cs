@@ -55,6 +55,10 @@ internal static class PackageInstaller
             }
         }
 
+        if (target == ManagedMod.LanguagePack && !zip.Entries.Any(entry =>
+            entry.Length > 0 && entry.FullName.Split('/') is ["assets", _, "lang", .., "zh-cn.json"]))
+            throw new InvalidDataException("汉化包缺少简体中文语言文件。");
+
         var info = zip.GetEntry("modinfo.json");
         if (info is null || info.Length > InstalledPackage.MaxModInfoBytes)
             throw new InvalidDataException("模组 ZIP 缺少有效的 modinfo.json。");

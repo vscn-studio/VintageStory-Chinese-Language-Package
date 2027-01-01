@@ -50,6 +50,8 @@ internal sealed class ClientUpdates(ICoreClientAPI api) : IDisposable
             .OfType<string>().Append(GamePaths.BinariesMods).Append(GamePaths.DataPathMods).Distinct(InstalledPackage.Paths).ToArray();
         var disabled = new HashSet<string>(api.Settings.Strings.Get("disabledMods") ?? [], StringComparer.OrdinalIgnoreCase);
         if (ModDbUtil.ModBlockList is { } blocked) disabled.UnionWith(blocked.Keys);
+        var hasTranslations = api.ObjectCache.GetValueOrDefault(StartupPackages.ClientOriginKey) is IAssetOrigin origin
+            && api.Assets.Origins.Contains(origin);
         var loaded = targets.ToDictionary(target => target, target =>
         {
             var mod = api.ModLoader.GetMod(target.Id);
@@ -81,8 +83,9 @@ internal sealed class ClientUpdates(ICoreClientAPI api) : IDisposable
             {
                 InstalledPackage? language = null;
                 var status = await PackageUpdate.ApplyAsync(client, release, config, roots, path, version, Warn, token,
-                    disabledMods: disabled, onAvailable: manual && target == ManagedMod.LanguagePack ? pack => language = pack : null);
-                if (language is { LoadedFileTime: null })
+                    disabledMods: disabled, onAvailable: target == ManagedMod.LanguagePack ? pack => language = pack : null);
+                if (language is { LoadedFileTime: null } &&
+                    (manual || !hasTranslations || version is null || language.Version.CompareTo(version) > 0))
                 {
                     Refresh(language, version, token);
                     return;
@@ -136,7 +139,7 @@ internal sealed class ClientUpdates(ICoreClientAPI api) : IDisposable
         OnMainThread(() =>
         {
             if (!cleanup.Unregister()) return;
-            try { ReloadLanguage(origin); }
+            try { ReloadLanguage(origin, Path.GetFileName(package.Path)); }
             catch (Exception ex)
             {
                 CleanUp(extracted);
@@ -160,19 +163,31 @@ internal sealed class ClientUpdates(ICoreClientAPI api) : IDisposable
         }
     }
 
-    private void ReloadLanguage(IAssetOrigin origin)
+    private void ReloadLanguage(IAssetOrigin origin, string fileName)
     {
+        var loader = (ModLoader)api.ModLoader;
+        var archives = loader.GetContentArchives();
         var origins = api.Assets.Origins;
         var previous = api.ObjectCache.GetValueOrDefault(StartupPackages.ClientOriginKey) as IAssetOrigin;
-        if (previous is null && api.ModLoader.GetMod(ManagedMod.LanguagePack.Id) is { } mod)
-            ((ModLoader)api.ModLoader).GetContentArchives().TryGetValue(mod.FileName, out previous);
+        if (previous is null && loader.GetMod(ManagedMod.LanguagePack.Id) is { } mod)
+            archives.TryGetValue(mod.FileName, out previous);
+        var archiveName = archives.FirstOrDefault(pair => pair.Value == previous).Key ?? fileName;
+        if (archives.TryGetValue(archiveName, out var existing) && existing != previous)
+            throw new InvalidOperationException($"资源名 {archiveName} 已被其他模组占用。");
         var index = previous is null ? -1 : origins.IndexOf(previous);
-        if (index < 0) origins.Add(origin);
+        if (index < 0)
+        {
+            var themes = loader.GetThemeArchives();
+            var firstTheme = origins.FindIndex(item => themes.Values.Contains(item));
+            origins.Insert(firstTheme < 0 ? origins.Count : firstTheme, origin);
+        }
         else origins[index] = origin;
         try
         {
             // The game's loader rebuilds exact, wildcard and regex entries in origin order.
             Lang.LoadLanguage(api.Logger, api.Assets, "zh-cn");
+            // A later external asset reload rebuilds Origins from the loader's archives.
+            archives[archiveName] = origin;
             api.ObjectCache[StartupPackages.ClientOriginKey] = origin;
         }
         catch

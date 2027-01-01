@@ -9,6 +9,7 @@
   <ItemGroup>
     <ProjectReference Include="../../src/LanguagePackBootstrap/LanguagePackBootstrap.csproj" />
     <Reference Include="VintagestoryAPI" HintPath="$(VintageStoryDir)/VintagestoryAPI.dll" Private="true" />
+    <Reference Include="VintagestoryLib" HintPath="$(VintageStoryDir)/VintagestoryLib.dll" Private="true" />
     <Reference Include="0Harmony" HintPath="$(VintageStoryDir)/Lib/0Harmony.dll" Private="true" />
   </ItemGroup>
 </Project>

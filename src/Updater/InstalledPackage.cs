@@ -16,7 +16,9 @@ internal sealed record InstalledPackage(string Path, PackageVersion Version, Dat
     {
         var result = new List<InstalledPackage>();
         var options = new EnumerationOptions { RecurseSubdirectories = false, AttributesToSkip = FileAttributes.ReparsePoint };
-        foreach (var root in roots.Distinct(Paths).Where(Directory.Exists))
+        var directories = roots.Where(Directory.Exists).Select(System.IO.Path.GetFullPath)
+            .Select(path => System.IO.Path.TrimEndingDirectorySeparator(path)).Distinct(Paths);
+        foreach (var root in directories)
         {
             foreach (var path in Directory.EnumerateFileSystemEntries(root, "*", options))
             {
@@ -89,15 +91,13 @@ internal sealed record InstalledPackage(string Path, PackageVersion Version, Dat
     {
         foreach (var item in packages)
         {
-            if (Paths.Equals(item.Path, keep.Path) || item.Version.CompareTo(keep.Version) > 0) continue;
+            // Different search paths (including junctions) may name the same physical package.
+            if (Paths.Equals(item.Path, keep.Path) || item.Version.CompareTo(keep.Version) >= 0) continue;
             try
             {
-                // A launcher or another client may have replaced this path since discovery.
-                if (item.LoadedFileTime is not null)
-                {
-                    if (FromLoadedFile(item.Path, item.Version) != item) continue;
-                }
-                else if (TryRead(item.Path, target)?.Version.CompareTo(item.Version) != 0) continue;
+                // A launcher or another client may have replaced either file since discovery.
+                if (!StillInstalled(keep)) return;
+                if (!StillInstalled(item)) continue;
                 if (Directory.Exists(item.Path))
                 {
                     // Preserve files the player may have added to an unpacked mod.
@@ -113,5 +113,9 @@ internal sealed record InstalledPackage(string Path, PackageVersion Version, Dat
                 warn($"无法清理旧模组 {item.Path}：{ex.Message}");
             }
         }
+
+        bool StillInstalled(InstalledPackage package) => package.LoadedFileTime is not null
+            ? FromLoadedFile(package.Path, package.Version) == package
+            : TryRead(package.Path, target)?.Version.CompareTo(package.Version) == 0;
     }
 }

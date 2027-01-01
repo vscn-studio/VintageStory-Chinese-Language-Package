@@ -19,6 +19,11 @@ AssemblyLoadContext.Default.Resolving += (_, name) =>
     }
     return null;
 };
+if (args is [_, _, "--runtime"])
+{
+    RuntimeChecks.Run();
+    return;
+}
 if (args is [_, _, "--vintagefireworks", var fireworks])
 {
     var file = Path.Combine(root, "projects/assets/vintagefireworks/0.26.3/vintagefireworks/lang/zh-cn.json");
