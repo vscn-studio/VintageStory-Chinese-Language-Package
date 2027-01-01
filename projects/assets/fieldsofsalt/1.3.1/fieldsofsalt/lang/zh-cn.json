@@ -26,7 +26,7 @@
   "fieldsofsalt:handbooktitle-pond": "蒸发池",
   "fieldsofsalt:handbooktext-pondtemplate": "池中的液体<a href=\"handbook://fieldsofsalt:evaporation\">蒸发</a>后会留下可收集的资源。蒸发速度取决于环境温度，用锄头可刮取沉积物。\n\n蒸发池高一格，用抛光石块围出池边，再用抛光石台阶铺满内部。池边的石块可以换成连接器，接入<a href=\"handbook://block-fieldsofsalt:channel-ns\">液体通道</a>。\n\n建好后，用模板依次选中池角。结构符合要求时，就会转化为蒸发池。",
   "fieldsofsalt:craftinginfo-evaporation-title": "盐领域：蒸发",
-  "fieldsofsalt:craftinginfo-evaporation-text": "<strong>盐的蒸发</strong><br><i>烘干池</i><br><br>蒸发是最简单的过程之一，可以让你毫不费力地获得资源。但同时也是最耗时的过程之一，需要数天或数周的时间才能取得成果。因此，要想获得最大的收益，就必须使用完全覆盖着蒸发池的巨大区域。由于蒸发池经常被用来生产食盐，因此这些地方被称为 “盐田”。<br><br>用海水晒盐，得先建一座蒸发池。用抛光石块围出池边，再用抛光石台阶铺满池底。最后用<a href=\"handbook://item-fieldsofsalt:pondtemplate\">模板</a>检查结构，合格后就可以使用了。<br>但用水桶不断注水似乎相当困难，因此可以使用通道系统直接从蓄水池注水。<br>放置一个<a href=\"handbook://block-fieldsofsalt:source-north\">水闸</a>来过滤杂物和生物，然后将水闸的<a href=\"handbook://block-fieldsofsalt:channel-ns\">通道</a> 引入池塘的<a href=\"handbook://block-fieldsofsalt:connector-granite-ns\">沟槽</a>中。现在，你的池塘里就会经常充满海水了。<br>等待一段时间后，你可以看到沉淀物正在底部聚集。现在你需要用东西把它刮掉，很可能一把锄头就足够了。",
+  "fieldsofsalt:craftinginfo-evaporation-text": "<strong>盐的蒸发</strong><br><i>烘干池</i><br><br>蒸发是获取资源最省力的方法之一，但也十分耗时，往往需要数天甚至数周才能见到成果。因此，想获得最高产量，最好铺开大片蒸发池。由于这类池子常用来晒盐，人们便称它们为“盐田”。<br><br>用海水晒盐，得先建一座蒸发池。用抛光石块围出池边，再用抛光石台阶铺满池底。最后用<a href=\"handbook://item-fieldsofsalt:pondtemplate\">模板</a>检查结构，合格后就可以使用了。<br>一直靠手提木桶注水太过麻烦，不妨架设液体通道，直接从水源引水。<br>先放一个<a href=\"handbook://block-fieldsofsalt:source-north\">液体闸</a>过滤杂物和生物，再用<a href=\"handbook://block-fieldsofsalt:channel-ns\">液体通道</a>将水引到蒸发池的<a href=\"handbook://block-fieldsofsalt:connector-granite-ns\">连接器</a>里。这样，蒸发池就会源源不断地注满海水。<br>等上一段时间，池底便会析出沉积物，用锄头就能刮下来。",
   "fieldsofsalt:handbooktitle-liquidtransfer": "液体运输",
   "fieldsofsalt:handbooktext-connector": "从<a href=\"handbook://block-fieldsofsalt:channel-ns\">液体通道</a>接收液体，注入<a href=\"handbook://item-fieldsofsalt:pondtemplate\">蒸发池</a>。",
   "fieldsofsalt:handbooktext-source": "从液体源方块取液，经<a href=\"handbook://block-fieldsofsalt:channel-ns\">液体通道</a>输送到接收端。",
@@ -39,6 +39,6 @@
   "ingameerror-fieldsofsalt:template-toosmall": "选择太小",
   "ingameerror-fieldsofsalt:template-toobig": "选择太大",
   "ingameerror-fieldsofsalt:template-oddsides": "选择必须是奇数",
-  "ingameerror-fieldsofsalt:template-invalidbottom": "无效的底部块",
-  "ingameerror-fieldsofsalt:template-invalidborder": "无效的边块"
+  "ingameerror-fieldsofsalt:template-invalidbottom": "池底方块无效",
+  "ingameerror-fieldsofsalt:template-invalidborder": "池边方块无效"
 }

@@ -1,5 +1,5 @@
 {
-  "blockhelp-pickup": "搬",
+  "blockhelp-pickup": "搬运",
   "entityhelp-pickup": "搬运",
   "drop-notice": "{0}从你的{1}上掉了下来。",
   "drop-notice-destroyed": "{0}从你的{1}上掉了下来并摔毁了。",
@@ -13,8 +13,8 @@
   "toggle-hotkey": "搬箱子 - 切换交互",
   "quickdrop-hotkey": "搬箱子 - 快速放下",
   "quickdropall-hotkey": "搬箱子 - 全部快速放下",
-  "keybind-conflict-same-key": "随身携带：搬运键与背部交换键绑定到了同一个按键。请在“设置 &gt; 按键设置”中修改其中一个。",
-  "keybind-single-key-only": "随身携带：搬运键与背部交换键各自只支持不带组合键的单个按键。请在“设置 &gt; 按键设置”中重新绑定。",
+  "keybind-conflict-same-key": "搬箱子：搬运键与背部交换键绑定到了同一个按键。请在“设置 &gt; 按键设置”中修改其中一个。",
+  "keybind-single-key-only": "搬箱子：搬运键与背部交换键各自只支持不带组合键的单个按键。请在“设置 &gt; 按键设置”中重新绑定。",
   "blockhelp-attach": "附着携带物",
   "blockhelp-detach": "分离并携带",
   "pick-up-no-permission": "你没有权限携带此物品。",
@@ -62,7 +62,7 @@
   "place-down-failed-requiresolidground": "无法在此放置携带的方块，需要实心地面",
   "double-tap-dismount-enabled": "双击下马已启用",
   "double-tap-dismount-disabled": "双击下马已禁用",
-  "toggle-double-tap-dismount-hotkey": "搬箱子-切换双击下马",
+  "toggle-double-tap-dismount-hotkey": "搬箱子 - 切换双击下马",
   "place-down-failed-requirehorizontalattachable": "无法在此放置携带的方块，需要一面墙",
   "place-down-failed-carried-block-missing": "此方块所属的模组已被移除或禁用，无法放置。它已作为搬运方块掉落；重新启用所属模组后即可再次搬起。",
   "carried-block-unreadable": "此掉落方块所属的模组已被移除或禁用。重新启用所属模组后即可再次搬起。",
@@ -90,7 +90,7 @@
   "place-down-failed-cannot-interact": "你现在无法放下搬运的方块",
   "place-down-failed-block-out-of-reach": "目标位置太远，无法在此放下方块",
   "entity-handler-not-configured": "此实体无法搬运",
-  "vanilla-detach-blocked": "此物品由随身携带模组附着，请使用搬运操作取下",
+  "vanilla-detach-blocked": "此物品由搬箱子模组附着，请使用搬运操作取下",
   "backpack-slots-full": "没有空余的背包槽位，无法收起此物品。",
   "blockhelp-bag-pickup": "将物品拿到手中"
 }
